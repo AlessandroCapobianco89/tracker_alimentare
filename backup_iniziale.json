@@ -1,0 +1,2795 @@
+{
+ "app": "tracker-alimentare",
+ "version": 1,
+ "exported": "2026-12-23T16:08:06.740086",
+ "settings": {
+  "sex": "M",
+  "weight": 85.0,
+  "height": 185.0,
+  "age": 37.0,
+  "stepsTarget": 8000.0,
+  "kcalPerK": 40.0,
+  "workouts": [
+   {
+    "name": "Pesi — Pesante (>85% 1RM)",
+    "kcal": 300.0,
+    "perWeek": 1.0
+   },
+   {
+    "name": "Pesi — Medio (70-85% 1RM)",
+    "kcal": 250.0,
+    "perWeek": 4.0
+   },
+   {
+    "name": "Pesi — Leggero (<70% 1RM)",
+    "kcal": 150.0,
+    "perWeek": 1.0
+   }
+  ],
+  "pct": {
+   "carbo": 0.67,
+   "prot": 0.28,
+   "fat": 0.1
+  },
+  "deficit": 0.0,
+  "fibMin": 50.0,
+  "alcMax": 0.0
+ },
+ "foods": [
+  {
+   "id": "f1",
+   "name": "Pollo",
+   "cat": "🥩 CARNE E PESCE",
+   "kcal": 105.0,
+   "carbo": 0.0,
+   "prot": 21.95,
+   "fat": 1.91,
+   "alc": 0.0,
+   "fib": 0.0,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f2",
+   "name": "Tacchino",
+   "cat": "🥩 CARNE E PESCE",
+   "kcal": 99.0,
+   "carbo": 0.0,
+   "prot": 22.45,
+   "fat": 1.02,
+   "alc": 0.0,
+   "fib": 0.0,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f3",
+   "name": "Lonza di maiale",
+   "cat": "🥩 CARNE E PESCE",
+   "kcal": 122.0,
+   "carbo": 0.0,
+   "prot": 21.65,
+   "fat": 3.93,
+   "alc": 0.0,
+   "fib": 0.0,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f4",
+   "name": "Manzo",
+   "cat": "🥩 CARNE E PESCE",
+   "kcal": 108.0,
+   "carbo": 0.0,
+   "prot": 20.44,
+   "fat": 2.92,
+   "alc": 0.0,
+   "fib": 0.0,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f5",
+   "name": "Salmone",
+   "cat": "🥩 CARNE E PESCE",
+   "kcal": 142.0,
+   "carbo": 0.0,
+   "prot": 18.67,
+   "fat": 7.48,
+   "alc": 0.0,
+   "fib": 0.0,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f6",
+   "name": "Tonno",
+   "cat": "🥩 CARNE E PESCE",
+   "kcal": 103.0,
+   "carbo": 0.0,
+   "prot": 23.46,
+   "fat": 1.02,
+   "alc": 0.0,
+   "fib": 0.0,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f7",
+   "name": "Merluzzo",
+   "cat": "🥩 CARNE E PESCE",
+   "kcal": 82.0,
+   "carbo": 0.0,
+   "prot": 18.22,
+   "fat": 1.01,
+   "alc": 0.0,
+   "fib": 0.0,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f8",
+   "name": "Orata",
+   "cat": "🥩 CARNE E PESCE",
+   "kcal": 96.0,
+   "carbo": 0.0,
+   "prot": 17.45,
+   "fat": 2.91,
+   "alc": 0.0,
+   "fib": 0.0,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f9",
+   "name": "Gamberi",
+   "cat": "🥩 CARNE E PESCE",
+   "kcal": 85.0,
+   "carbo": 0.0,
+   "prot": 18.89,
+   "fat": 1.05,
+   "alc": 0.0,
+   "fib": 0.0,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f10",
+   "name": "Bresaola",
+   "cat": "🥩 CARNE E PESCE",
+   "kcal": 150.0,
+   "carbo": 1.09,
+   "prot": 34.2,
+   "fat": 0.98,
+   "alc": 0.0,
+   "fib": 0.0,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f11",
+   "name": "Albume",
+   "cat": "🥚 UOVA E LATTICINI",
+   "kcal": 52.0,
+   "carbo": 1.08,
+   "prot": 11.92,
+   "fat": 0.0,
+   "alc": 0.0,
+   "fib": 0.0,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f12",
+   "name": "Uovo",
+   "cat": "🥚 UOVA E LATTICINI",
+   "kcal": 155.0,
+   "carbo": 1.01,
+   "prot": 12.98,
+   "fat": 11.01,
+   "alc": 0.0,
+   "fib": 0.0,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f13",
+   "name": "Ricotta",
+   "cat": "🥚 UOVA E LATTICINI",
+   "kcal": 136.0,
+   "carbo": 3.06,
+   "prot": 10.23,
+   "fat": 9.2,
+   "alc": 0.0,
+   "fib": 0.0,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f14",
+   "name": "Yogurt greco",
+   "cat": "🥚 UOVA E LATTICINI",
+   "kcal": 57.0,
+   "carbo": 3.53,
+   "prot": 9.83,
+   "fat": 0.39,
+   "alc": 0.0,
+   "fib": 0.0,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f15",
+   "name": "Philadelphia",
+   "cat": "🥚 UOVA E LATTICINI",
+   "kcal": 70.0,
+   "carbo": 4.34,
+   "prot": 12.07,
+   "fat": 0.48,
+   "alc": 0.0,
+   "fib": 0.0,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f16",
+   "name": "Skyr",
+   "cat": "🥚 UOVA E LATTICINI",
+   "kcal": 63.0,
+   "carbo": 4.08,
+   "prot": 11.21,
+   "fat": 0.2,
+   "alc": 0.0,
+   "fib": 0.0,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f17",
+   "name": "Gelato Lec",
+   "cat": "🥚 UOVA E LATTICINI",
+   "kcal": 135.0,
+   "carbo": 23.62,
+   "prot": 5.06,
+   "fat": 2.25,
+   "alc": 0.0,
+   "fib": 10.0,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f18",
+   "name": "Graukase",
+   "cat": "🥚 UOVA E LATTICINI",
+   "kcal": 165.0,
+   "carbo": 35.48,
+   "prot": 4.95,
+   "fat": 0.37,
+   "alc": 0.0,
+   "fib": 10.0,
+   "note": ""
+  },
+  {
+   "id": "f19",
+   "name": "Ceci",
+   "cat": "🫘 LEGUMI E PROTEINE VEGETALI",
+   "kcal": 120.0,
+   "carbo": 15.32,
+   "prot": 8.56,
+   "fat": 2.71,
+   "alc": 0.0,
+   "fib": 5.7,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f20",
+   "name": "Lenticchie",
+   "cat": "🫘 LEGUMI E PROTEINE VEGETALI",
+   "kcal": 105.0,
+   "carbo": 15.78,
+   "prot": 8.92,
+   "fat": 0.69,
+   "alc": 0.0,
+   "fib": 4.2,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f21",
+   "name": "Fagioli",
+   "cat": "🫘 LEGUMI E PROTEINE VEGETALI",
+   "kcal": 102.0,
+   "carbo": 15.27,
+   "prot": 8.58,
+   "fat": 0.75,
+   "alc": 0.0,
+   "fib": 5.5,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f22",
+   "name": "Tofu",
+   "cat": "🫘 LEGUMI E PROTEINE VEGETALI",
+   "kcal": 76.0,
+   "carbo": 1.99,
+   "prot": 8.0,
+   "fat": 4.0,
+   "alc": 0.0,
+   "fib": 0.0,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f23",
+   "name": "Lupini",
+   "cat": "🫘 LEGUMI E PROTEINE VEGETALI",
+   "kcal": 100.0,
+   "carbo": 9.99,
+   "prot": 15.0,
+   "fat": 0.0,
+   "alc": 0.0,
+   "fib": 5.0,
+   "note": ""
+  },
+  {
+   "id": "f24",
+   "name": "Riso basmati",
+   "cat": "🍝 CEREALI E CARBOIDRATI",
+   "kcal": 357.0,
+   "carbo": 79.83,
+   "prot": 7.18,
+   "fat": 1.04,
+   "alc": 0.0,
+   "fib": 1.0,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f25",
+   "name": "Pasta",
+   "cat": "🍝 CEREALI E CARBOIDRATI",
+   "kcal": 354.0,
+   "carbo": 71.22,
+   "prot": 12.6,
+   "fat": 2.08,
+   "alc": 0.0,
+   "fib": 2.7,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f26",
+   "name": "Pasta integrale",
+   "cat": "🍝 CEREALI E CARBOIDRATI",
+   "kcal": 342.0,
+   "carbo": 65.44,
+   "prot": 14.95,
+   "fat": 2.31,
+   "alc": 0.0,
+   "fib": 6.4,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f27",
+   "name": "Avena",
+   "cat": "🍝 CEREALI E CARBOIDRATI",
+   "kcal": 389.0,
+   "carbo": 60.98,
+   "prot": 18.81,
+   "fat": 7.76,
+   "alc": 0.0,
+   "fib": 11.0,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f28",
+   "name": "Patata",
+   "cat": "🍝 CEREALI E CARBOIDRATI",
+   "kcal": 77.0,
+   "carbo": 16.99,
+   "prot": 2.26,
+   "fat": 0.0,
+   "alc": 0.0,
+   "fib": 2.16,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f29",
+   "name": "Pure",
+   "cat": "🍝 CEREALI E CARBOIDRATI",
+   "kcal": 350.0,
+   "carbo": 85.36,
+   "prot": 2.23,
+   "fat": 0.0,
+   "alc": 0.0,
+   "fib": 3.32,
+   "note": ""
+  },
+  {
+   "id": "f30",
+   "name": "Pane",
+   "cat": "🍝 CEREALI E CARBOIDRATI",
+   "kcal": 247.0,
+   "carbo": 43.66,
+   "prot": 10.32,
+   "fat": 3.45,
+   "alc": 0.0,
+   "fib": 6.5,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f31",
+   "name": "Farro",
+   "cat": "🍝 CEREALI E CARBOIDRATI",
+   "kcal": 338.0,
+   "carbo": 65.08,
+   "prot": 14.72,
+   "fat": 2.09,
+   "alc": 0.0,
+   "fib": 6.8,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f32",
+   "name": "Gallette Proteiche",
+   "cat": "🍝 CEREALI E CARBOIDRATI",
+   "kcal": 355.0,
+   "carbo": 66.83,
+   "prot": 21.3,
+   "fat": 0.39,
+   "alc": 0.0,
+   "fib": 11.5,
+   "note": ""
+  },
+  {
+   "id": "f33",
+   "name": "Gallette Riso",
+   "cat": "🍝 CEREALI E CARBOIDRATI",
+   "kcal": 380.0,
+   "carbo": 78.85,
+   "prot": 14.25,
+   "fat": 0.84,
+   "alc": 0.0,
+   "fib": 2.2,
+   "note": ""
+  },
+  {
+   "id": "f34",
+   "name": "Gnocco Romano",
+   "cat": "🍝 CEREALI E CARBOIDRATI",
+   "kcal": 90.0,
+   "carbo": 18.68,
+   "prot": 3.38,
+   "fat": 0.2,
+   "alc": 0.0,
+   "fib": 2.2,
+   "note": ""
+  },
+  {
+   "id": "f35",
+   "name": "Olio EVO",
+   "cat": "🫒 GRASSI E FRUTTA SECCA",
+   "kcal": 884.0,
+   "carbo": 0.0,
+   "prot": 0.0,
+   "fat": 98.22,
+   "alc": 0.0,
+   "fib": 0.0,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f36",
+   "name": "Mandorle",
+   "cat": "🫒 GRASSI E FRUTTA SECCA",
+   "kcal": 579.0,
+   "carbo": 36.19,
+   "prot": 36.19,
+   "fat": 32.17,
+   "alc": 0.0,
+   "fib": 12.7,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f37",
+   "name": "Spinaci",
+   "cat": "🥦 VERDURE",
+   "kcal": 23.0,
+   "carbo": 2.3,
+   "prot": 3.45,
+   "fat": 0.0,
+   "alc": 0.0,
+   "fib": 1.92,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f38",
+   "name": "Broccoli",
+   "cat": "🥦 VERDURE",
+   "kcal": 34.0,
+   "carbo": 4.86,
+   "prot": 3.64,
+   "fat": 0.0,
+   "alc": 0.0,
+   "fib": 2.99,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f39",
+   "name": "Zucchine",
+   "cat": "🥦 VERDURE",
+   "kcal": 17.0,
+   "carbo": 2.83,
+   "prot": 1.42,
+   "fat": 0.0,
+   "alc": 0.0,
+   "fib": 1.22,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f40",
+   "name": "Peperoni",
+   "cat": "🥦 VERDURE",
+   "kcal": 31.0,
+   "carbo": 6.21,
+   "prot": 1.55,
+   "fat": 0.0,
+   "alc": 0.0,
+   "fib": 2.59,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f41",
+   "name": "Pomodori",
+   "cat": "🥦 VERDURE",
+   "kcal": 18.0,
+   "carbo": 3.38,
+   "prot": 1.12,
+   "fat": 0.0,
+   "alc": 0.0,
+   "fib": 1.0,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f42",
+   "name": "Insalata",
+   "cat": "🥦 VERDURE",
+   "kcal": 14.0,
+   "carbo": 1.75,
+   "prot": 1.75,
+   "fat": 0.0,
+   "alc": 0.0,
+   "fib": 1.4,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f43",
+   "name": "Cavoletti",
+   "cat": "🥦 VERDURE",
+   "kcal": 45.0,
+   "carbo": 6.75,
+   "prot": 4.5,
+   "fat": 0.0,
+   "alc": 0.0,
+   "fib": 3.76,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f44",
+   "name": "Cavolo",
+   "cat": "🥦 VERDURE",
+   "kcal": 25.0,
+   "carbo": 5.0,
+   "prot": 1.25,
+   "fat": 0.0,
+   "alc": 0.0,
+   "fib": 2.09,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f45",
+   "name": "Fagiolini",
+   "cat": "🥦 VERDURE",
+   "kcal": 31.0,
+   "carbo": 5.16,
+   "prot": 2.59,
+   "fat": 0.0,
+   "alc": 0.0,
+   "fib": 3.1,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f46",
+   "name": "Carote",
+   "cat": "🥦 VERDURE",
+   "kcal": 41.0,
+   "carbo": 8.97,
+   "prot": 1.28,
+   "fat": 0.0,
+   "alc": 0.0,
+   "fib": 3.24,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f47",
+   "name": "Cipolla",
+   "cat": "🥦 VERDURE",
+   "kcal": 40.0,
+   "carbo": 8.75,
+   "prot": 1.25,
+   "fat": 0.0,
+   "alc": 0.0,
+   "fib": 2.22,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f48",
+   "name": "Funghi",
+   "cat": "🥦 VERDURE",
+   "kcal": 22.0,
+   "carbo": 2.2,
+   "prot": 3.3,
+   "fat": 0.0,
+   "alc": 0.0,
+   "fib": 1.0,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f49",
+   "name": "Banana",
+   "cat": "🍎 FRUTTA",
+   "kcal": 89.0,
+   "carbo": 21.2,
+   "prot": 1.05,
+   "fat": 0.0,
+   "alc": 0.0,
+   "fib": 2.98,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f50",
+   "name": "Mela",
+   "cat": "🍎 FRUTTA",
+   "kcal": 52.0,
+   "carbo": 13.0,
+   "prot": 0.0,
+   "fat": 0.0,
+   "alc": 0.0,
+   "fib": 2.0,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f51",
+   "name": "Arancia",
+   "cat": "🍎 FRUTTA",
+   "kcal": 47.0,
+   "carbo": 10.67,
+   "prot": 1.06,
+   "fat": 0.0,
+   "alc": 0.0,
+   "fib": 1.95,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f52",
+   "name": "Fragole",
+   "cat": "🍎 FRUTTA",
+   "kcal": 32.0,
+   "carbo": 6.86,
+   "prot": 1.14,
+   "fat": 0.0,
+   "alc": 0.0,
+   "fib": 2.0,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f53",
+   "name": "Ananas",
+   "cat": "🍎 FRUTTA",
+   "kcal": 50.0,
+   "carbo": 11.54,
+   "prot": 0.96,
+   "fat": 0.0,
+   "alc": 0.0,
+   "fib": 1.0,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f54",
+   "name": "Pera",
+   "cat": "🍎 FRUTTA",
+   "kcal": 57.0,
+   "carbo": 14.25,
+   "prot": 0.0,
+   "fat": 0.0,
+   "alc": 0.0,
+   "fib": 3.16,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f55",
+   "name": "Anguria",
+   "cat": "🍎 FRUTTA",
+   "kcal": 22.0,
+   "carbo": 4.89,
+   "prot": 0.61,
+   "fat": 0.0,
+   "alc": 0.0,
+   "fib": 0.2,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f56",
+   "name": "Pesca",
+   "cat": "🍎 FRUTTA",
+   "kcal": 42.0,
+   "carbo": 9.33,
+   "prot": 1.17,
+   "fat": 0.0,
+   "alc": 0.0,
+   "fib": 2.1,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f57",
+   "name": "Cachi",
+   "cat": "🍎 FRUTTA",
+   "kcal": 65.0,
+   "carbo": 16.25,
+   "prot": 0.0,
+   "fat": 0.0,
+   "alc": 0.0,
+   "fib": 2.5,
+   "note": "cibo crudo"
+  },
+  {
+   "id": "f58",
+   "name": "Colazione",
+   "cat": "🍽️ PASTI E PREPARATI",
+   "kcal": 100.0,
+   "carbo": 17.5,
+   "prot": 6.75,
+   "fat": 0.33,
+   "alc": 0.0,
+   "fib": 1.5,
+   "note": ""
+  },
+  {
+   "id": "f59",
+   "name": "Gallette marmellata",
+   "cat": "🍽️ PASTI E PREPARATI",
+   "kcal": 4500.0,
+   "carbo": 1012.5,
+   "prot": 101.25,
+   "fat": 5.0,
+   "alc": 0.0,
+   "fib": 0.0,
+   "note": ""
+  },
+  {
+   "id": "f60",
+   "name": "Ristorante",
+   "cat": "🍽️ PASTI E PREPARATI",
+   "kcal": 100.0,
+   "carbo": 10.0,
+   "prot": 7.5,
+   "fat": 3.33,
+   "alc": 0.0,
+   "fib": 0.0,
+   "note": ""
+  },
+  {
+   "id": "f61",
+   "name": "Pasto Fit",
+   "cat": "🍽️ PASTI E PREPARATI",
+   "kcal": 100.0,
+   "carbo": 13.75,
+   "prot": 8.75,
+   "fat": 1.11,
+   "alc": 0.0,
+   "fib": 0.0,
+   "note": ""
+  },
+  {
+   "id": "f62",
+   "name": "Pasto Fuori",
+   "cat": "🍽️ PASTI E PREPARATI",
+   "kcal": 100.0,
+   "carbo": 11.25,
+   "prot": 8.75,
+   "fat": 2.22,
+   "alc": 0.0,
+   "fib": 0.0,
+   "note": ""
+  },
+  {
+   "id": "f63",
+   "name": "Minestrone",
+   "cat": "🍽️ PASTI E PREPARATI",
+   "kcal": 30.0,
+   "carbo": 4.5,
+   "prot": 3.0,
+   "fat": 0.0,
+   "alc": 0.0,
+   "fib": 3.76,
+   "note": ""
+  },
+  {
+   "id": "f64",
+   "name": "Salsa Fit",
+   "cat": "🍽️ PASTI E PREPARATI",
+   "kcal": 100.0,
+   "carbo": 12.5,
+   "prot": 11.25,
+   "fat": 0.56,
+   "alc": 0.0,
+   "fib": 0.0,
+   "note": ""
+  },
+  {
+   "id": "f65",
+   "name": "Allenamento salato",
+   "cat": "🍽️ PASTI E PREPARATI",
+   "kcal": 100.0,
+   "carbo": 13.75,
+   "prot": 8.75,
+   "fat": 1.11,
+   "alc": 0.0,
+   "fib": 0.0,
+   "note": ""
+  },
+  {
+   "id": "f66",
+   "name": "Birra Chiara",
+   "cat": "🍷 ALCOLICI",
+   "kcal": 45.0,
+   "carbo": 3.38,
+   "prot": 0.11,
+   "fat": 0.0,
+   "alc": 4.5,
+   "fib": 0,
+   "note": ""
+  },
+  {
+   "id": "f67",
+   "name": "Vino Bianco",
+   "cat": "🍷 ALCOLICI",
+   "kcal": 90.0,
+   "carbo": 0.0,
+   "prot": 0.0,
+   "fat": 0.0,
+   "alc": 12.86,
+   "fib": 0,
+   "note": ""
+  },
+  {
+   "id": "f68",
+   "name": "Vino Rosso",
+   "cat": "🍷 ALCOLICI",
+   "kcal": 100.0,
+   "carbo": 0.0,
+   "prot": 0.0,
+   "fat": 0.0,
+   "alc": 14.29,
+   "fib": 0,
+   "note": ""
+  },
+  {
+   "id": "f69",
+   "name": "Brut",
+   "cat": "🍷 ALCOLICI",
+   "kcal": 90.0,
+   "carbo": 0.0,
+   "prot": 0.0,
+   "fat": 0.0,
+   "alc": 12.86,
+   "fib": 0,
+   "note": ""
+  },
+  {
+   "id": "f70",
+   "name": "Gin Tonic",
+   "cat": "🍷 ALCOLICI",
+   "kcal": 50.0,
+   "carbo": 3.75,
+   "prot": 0.12,
+   "fat": 0.0,
+   "alc": 5.0,
+   "fib": 0,
+   "note": ""
+  }
+ ],
+ "entries": [],
+ "days": [
+  {
+   "date": "2026-07-03",
+   "hist": {
+    "kcal": 2450.0,
+    "carbo": 400.5,
+    "prot": 174.5,
+    "fat": 18.75,
+    "alc": 0,
+    "fib": 0
+   }
+  },
+  {
+   "date": "2026-07-04",
+   "hist": {
+    "kcal": 1870.0,
+    "carbo": 245.25,
+    "prot": 222.25,
+    "fat": 0.0,
+    "alc": 0,
+    "fib": 0
+   }
+  },
+  {
+   "date": "2026-07-05",
+   "hist": {
+    "kcal": 2080.0,
+    "carbo": 352.5,
+    "prot": 167.5,
+    "fat": 0.0,
+    "alc": 0,
+    "fib": 0
+   }
+  },
+  {
+   "date": "2026-07-06",
+   "hist": {
+    "kcal": 2330.0,
+    "carbo": 462.5,
+    "prot": 120.0,
+    "fat": 0.0,
+    "alc": 0,
+    "fib": 0
+   }
+  },
+  {
+   "date": "2026-07-07",
+   "hist": {
+    "kcal": 1950.0,
+    "carbo": 341.25,
+    "prot": 146.25,
+    "fat": 0.0,
+    "alc": 0,
+    "fib": 0
+   }
+  },
+  {
+   "date": "2026-07-08",
+   "hist": {
+    "kcal": 2500.0,
+    "carbo": 395.5,
+    "prot": 204.5,
+    "fat": 12.5,
+    "alc": 0,
+    "fib": 0
+   }
+  },
+  {
+   "date": "2026-07-09",
+   "hist": {
+    "kcal": 2450.0,
+    "carbo": 443.75,
+    "prot": 168.75,
+    "fat": 0.0,
+    "alc": 0,
+    "fib": 0
+   }
+  },
+  {
+   "date": "2026-07-10",
+   "hist": {
+    "kcal": 2300.0,
+    "carbo": 417.5,
+    "prot": 157.5,
+    "fat": 0.0,
+    "alc": 0,
+    "fib": 0
+   }
+  },
+  {
+   "date": "2026-07-11",
+   "hist": {
+    "kcal": 2220.0,
+    "carbo": 354.0,
+    "prot": 201.0,
+    "fat": 0.0,
+    "alc": 0,
+    "fib": 0
+   }
+  },
+  {
+   "date": "2026-07-12",
+   "hist": {
+    "kcal": 2170.0,
+    "carbo": 394.0,
+    "prot": 98.5,
+    "fat": 25.0,
+    "alc": 0,
+    "fib": 0
+   }
+  },
+  {
+   "date": "2026-07-13",
+   "hist": {
+    "kcal": 2170.0,
+    "carbo": 394.0,
+    "prot": 98.5,
+    "fat": 25.0,
+    "alc": 0.0,
+    "fib": 0.0
+   }
+  },
+  {
+   "date": "2026-07-14",
+   "hist": {
+    "kcal": 2281.5,
+    "carbo": 187.2,
+    "prot": 104.8,
+    "fat": 5.8,
+    "alc": 2.8,
+    "fib": 16.2
+   }
+  },
+  {
+   "date": "2026-07-15",
+   "hist": {
+    "kcal": 2150.3,
+    "carbo": 276.8,
+    "prot": 132.1,
+    "fat": 11.0,
+    "alc": 3.0,
+    "fib": 10.6
+   }
+  },
+  {
+   "date": "2026-07-16",
+   "hist": {
+    "kcal": 2199.9,
+    "carbo": 273.3,
+    "prot": 117.0,
+    "fat": 7.9,
+    "alc": 1.7,
+    "fib": 12.9
+   }
+  },
+  {
+   "date": "2026-07-17",
+   "hist": {
+    "kcal": 2137.9,
+    "carbo": 177.1,
+    "prot": 129.1,
+    "fat": 4.2,
+    "alc": 1.9,
+    "fib": 6.2
+   }
+  },
+  {
+   "date": "2026-07-18",
+   "hist": {
+    "kcal": 1997.6,
+    "carbo": 278.5,
+    "prot": 113.7,
+    "fat": 20.3,
+    "alc": 4.5,
+    "fib": 8.7
+   }
+  },
+  {
+   "date": "2026-07-19",
+   "hist": {
+    "kcal": 2114.4,
+    "carbo": 242.0,
+    "prot": 163.0,
+    "fat": 46.3,
+    "alc": 3.4,
+    "fib": 7.1
+   }
+  },
+  {
+   "date": "2026-07-20",
+   "hist": {
+    "kcal": 2209.0,
+    "carbo": 220.9,
+    "prot": 126.4,
+    "fat": 4.2,
+    "alc": 0.0,
+    "fib": 13.5
+   }
+  },
+  {
+   "date": "2026-07-21",
+   "hist": {
+    "kcal": 2030.5,
+    "carbo": 335.9,
+    "prot": 144.9,
+    "fat": 9.9,
+    "alc": 3.4,
+    "fib": 27.0
+   }
+  },
+  {
+   "date": "2026-07-22",
+   "hist": {
+    "kcal": 1986.9,
+    "carbo": 303.8,
+    "prot": 174.5,
+    "fat": 11.0,
+    "alc": 10.4,
+    "fib": 21.2
+   }
+  },
+  {
+   "date": "2026-07-23",
+   "hist": {
+    "kcal": 2207.3,
+    "carbo": 381.3,
+    "prot": 148.1,
+    "fat": 9.0,
+    "alc": 0.0,
+    "fib": 42.9
+   }
+  },
+  {
+   "date": "2026-07-24",
+   "hist": {
+    "kcal": 2225.5,
+    "carbo": 303.4,
+    "prot": 215.4,
+    "fat": 14.9,
+    "alc": 4.7,
+    "fib": 16.1
+   }
+  },
+  {
+   "date": "2026-07-25",
+   "hist": {
+    "kcal": 2184.0,
+    "carbo": 379.4,
+    "prot": 157.9,
+    "fat": 7.9,
+    "alc": 0.0,
+    "fib": 41.1
+   }
+  },
+  {
+   "date": "2026-07-26",
+   "hist": {
+    "kcal": 2097.4,
+    "carbo": 314.3,
+    "prot": 156.1,
+    "fat": 18.7,
+    "alc": 25.7,
+    "fib": 49.6
+   }
+  },
+  {
+   "date": "2026-07-27",
+   "hist": {
+    "kcal": 2244.4,
+    "carbo": 343.4,
+    "prot": 166.8,
+    "fat": 7.4,
+    "alc": 14.1,
+    "fib": 47.5
+   }
+  },
+  {
+   "date": "2026-07-28",
+   "hist": {
+    "kcal": 2330.5,
+    "carbo": 408.0,
+    "prot": 175.1,
+    "fat": 4.8,
+    "alc": 0.2,
+    "fib": 68.6
+   }
+  },
+  {
+   "date": "2026-07-29",
+   "hist": {
+    "kcal": 2238.8,
+    "carbo": 373.5,
+    "prot": 157.3,
+    "fat": 10.9,
+    "alc": 3.6,
+    "fib": 30.7
+   }
+  },
+  {
+   "date": "2026-07-30",
+   "hist": {
+    "kcal": 2300.0,
+    "carbo": 360.8,
+    "prot": 132.8,
+    "fat": 8.9,
+    "alc": 2.1,
+    "fib": 34.2
+   }
+  },
+  {
+   "date": "2026-07-31",
+   "hist": {
+    "kcal": 2475.3,
+    "carbo": 415.1,
+    "prot": 178.4,
+    "fat": 8.2,
+    "alc": 2.3,
+    "fib": 57.4
+   }
+  },
+  {
+   "date": "2026-08-01",
+   "hist": {
+    "kcal": 2206.8,
+    "carbo": 399.1,
+    "prot": 179.1,
+    "fat": 8.6,
+    "alc": 0.0,
+    "fib": 68.1
+   }
+  },
+  {
+   "date": "2026-08-02",
+   "hist": {
+    "kcal": 2260.0,
+    "carbo": 332.3,
+    "prot": 187.5,
+    "fat": 13.8,
+    "alc": 12.9,
+    "fib": 42.1
+   }
+  },
+  {
+   "date": "2026-08-03",
+   "hist": {
+    "kcal": 2343.8,
+    "carbo": 391.2,
+    "prot": 169.1,
+    "fat": 9.5,
+    "alc": 0.0,
+    "fib": 36.0
+   }
+  },
+  {
+   "date": "2026-08-04",
+   "hist": {
+    "kcal": 2252.6,
+    "carbo": 404.9,
+    "prot": 158.0,
+    "fat": 7.6,
+    "alc": 0.0,
+    "fib": 52.6
+   }
+  },
+  {
+   "date": "2026-08-05",
+   "hist": {
+    "kcal": 2176.5,
+    "carbo": 365.5,
+    "prot": 156.7,
+    "fat": 11.5,
+    "alc": 4.1,
+    "fib": 32.5
+   }
+  },
+  {
+   "date": "2026-08-06",
+   "hist": {
+    "kcal": 2210.0,
+    "carbo": 342.3,
+    "prot": 178.8,
+    "fat": 7.8,
+    "alc": 2.1,
+    "fib": 32.7
+   }
+  },
+  {
+   "date": "2026-08-07",
+   "hist": {
+    "kcal": 2153.9,
+    "carbo": 366.7,
+    "prot": 165.9,
+    "fat": 8.5,
+    "alc": 11.3,
+    "fib": 53.4
+   }
+  },
+  {
+   "date": "2026-08-08",
+   "hist": {
+    "kcal": 2225.0,
+    "carbo": 253.2,
+    "prot": 143.8,
+    "fat": 42.4,
+    "alc": 0.0,
+    "fib": 26.6
+   }
+  },
+  {
+   "date": "2026-08-09",
+   "hist": {
+    "kcal": 2192.0,
+    "carbo": 293.1,
+    "prot": 139.6,
+    "fat": 10.6,
+    "alc": 4.3,
+    "fib": 22.7
+   }
+  },
+  {
+   "date": "2026-08-10",
+   "hist": {
+    "kcal": 2078.5,
+    "carbo": 258.4,
+    "prot": 152.2,
+    "fat": 14.1,
+    "alc": 0.0,
+    "fib": 35.1
+   }
+  },
+  {
+   "date": "2026-08-11",
+   "hist": {
+    "kcal": 2233.5,
+    "carbo": 251.1,
+    "prot": 120.1,
+    "fat": 35.3,
+    "alc": 0.0,
+    "fib": 17.5
+   }
+  },
+  {
+   "date": "2026-08-12",
+   "hist": {
+    "kcal": 1988.0,
+    "carbo": 255.2,
+    "prot": 110.0,
+    "fat": 15.7,
+    "alc": 0.4,
+    "fib": 37.9
+   }
+  },
+  {
+   "date": "2026-08-13",
+   "hist": {
+    "kcal": 2180.3,
+    "carbo": 311.1,
+    "prot": 139.9,
+    "fat": 19.4,
+    "alc": 4.3,
+    "fib": 30.6
+   }
+  },
+  {
+   "date": "2026-08-14",
+   "hist": {
+    "kcal": 1469.1,
+    "carbo": 165.5,
+    "prot": 83.3,
+    "fat": 5.0,
+    "alc": 25.7,
+    "fib": 26.2
+   }
+  },
+  {
+   "date": "2026-08-15",
+   "hist": {
+    "kcal": 2325.0,
+    "carbo": 253.2,
+    "prot": 143.8,
+    "fat": 42.4,
+    "alc": 0.0,
+    "fib": 26.6
+   }
+  },
+  {
+   "date": "2026-08-16",
+   "hist": {
+    "kcal": 2084.0,
+    "carbo": 281.5,
+    "prot": 142.6,
+    "fat": 7.2,
+    "alc": 3.9,
+    "fib": 21.5
+   }
+  },
+  {
+   "date": "2026-08-17",
+   "hist": {
+    "kcal": 2190.0,
+    "carbo": 239.0,
+    "prot": 168.4,
+    "fat": 38.1,
+    "alc": 2.1,
+    "fib": 6.8
+   }
+  },
+  {
+   "date": "2026-08-18",
+   "hist": {
+    "kcal": 2090.0,
+    "carbo": 252.5,
+    "prot": 166.1,
+    "fat": 10.9,
+    "alc": 54.8,
+    "fib": 12.8
+   }
+  },
+  {
+   "date": "2026-08-19",
+   "hist": {
+    "kcal": 2190.0,
+    "carbo": 239.0,
+    "prot": 168.4,
+    "fat": 38.1,
+    "alc": 2.1,
+    "fib": 6.8
+   }
+  },
+  {
+   "date": "2026-08-20",
+   "hist": {
+    "kcal": 2190.0,
+    "carbo": 239.0,
+    "prot": 168.4,
+    "fat": 38.1,
+    "alc": 2.1,
+    "fib": 6.8
+   }
+  },
+  {
+   "date": "2026-08-21",
+   "hist": {
+    "kcal": 2190.0,
+    "carbo": 239.0,
+    "prot": 168.4,
+    "fat": 38.1,
+    "alc": 2.1,
+    "fib": 6.8
+   }
+  },
+  {
+   "date": "2026-08-22",
+   "hist": {
+    "kcal": 2190.0,
+    "carbo": 239.0,
+    "prot": 168.4,
+    "fat": 38.1,
+    "alc": 2.1,
+    "fib": 6.8
+   }
+  },
+  {
+   "date": "2026-08-23",
+   "hist": {
+    "kcal": 2263.5,
+    "carbo": 386.1,
+    "prot": 178.2,
+    "fat": 8.7,
+    "alc": 1.9,
+    "fib": 45.2
+   }
+  },
+  {
+   "date": "2026-08-24",
+   "hist": {
+    "kcal": 2105.1,
+    "carbo": 344.9,
+    "prot": 134.3,
+    "fat": 9.0,
+    "alc": 2.6,
+    "fib": 37.3
+   }
+  },
+  {
+   "date": "2026-08-25",
+   "hist": {
+    "kcal": 2269.4,
+    "carbo": 361.6,
+    "prot": 181.7,
+    "fat": 8.3,
+    "alc": 0.0,
+    "fib": 40.8
+   }
+  },
+  {
+   "date": "2026-08-26",
+   "hist": {
+    "kcal": 2384.4,
+    "carbo": 400.1,
+    "prot": 164.8,
+    "fat": 8.9,
+    "alc": 0.2,
+    "fib": 46.4
+   }
+  },
+  {
+   "date": "2026-08-27",
+   "hist": {
+    "kcal": 2425.5,
+    "carbo": 354.2,
+    "prot": 198.0,
+    "fat": 9.7,
+    "alc": 14.9,
+    "fib": 41.8
+   }
+  },
+  {
+   "date": "2026-08-28",
+   "hist": {
+    "kcal": 2380.5,
+    "carbo": 383.1,
+    "prot": 173.0,
+    "fat": 8.8,
+    "alc": 0.0,
+    "fib": 47.2
+   }
+  },
+  {
+   "date": "2026-08-29",
+   "hist": {
+    "kcal": 2049.0,
+    "carbo": 352.1,
+    "prot": 101.0,
+    "fat": 7.8,
+    "alc": 26.4,
+    "fib": 50.0
+   }
+  },
+  {
+   "date": "2026-08-30",
+   "hist": {
+    "kcal": 2489.5,
+    "carbo": 364.3,
+    "prot": 237.8,
+    "fat": 15.9,
+    "alc": 0.0,
+    "fib": 36.7
+   }
+  },
+  {
+   "date": "2026-08-31",
+   "hist": {
+    "kcal": 2315.6,
+    "carbo": 298.7,
+    "prot": 157.4,
+    "fat": 10.2,
+    "alc": 2.6,
+    "fib": 30.7
+   }
+  },
+  {
+   "date": "2026-09-01",
+   "hist": {
+    "kcal": 2395.7,
+    "carbo": 417.9,
+    "prot": 180.1,
+    "fat": 9.7,
+    "alc": 0.0,
+    "fib": 71.7
+   }
+  },
+  {
+   "date": "2026-09-02",
+   "hist": {
+    "kcal": 2105.6,
+    "carbo": 334.9,
+    "prot": 136.4,
+    "fat": 10.2,
+    "alc": 15.6,
+    "fib": 25.3
+   }
+  },
+  {
+   "date": "2026-09-03",
+   "hist": {
+    "kcal": 2165.6,
+    "carbo": 346.6,
+    "prot": 151.4,
+    "fat": 12.1,
+    "alc": 15.0,
+    "fib": 41.1
+   }
+  },
+  {
+   "date": "2026-09-04",
+   "hist": {
+    "kcal": 2485.5,
+    "carbo": 459.2,
+    "prot": 153.7,
+    "fat": 6.4,
+    "alc": 1.6,
+    "fib": 58.1
+   }
+  },
+  {
+   "date": "2026-09-05",
+   "hist": {
+    "kcal": 2298.4,
+    "carbo": 279.1,
+    "prot": 156.3,
+    "fat": 38.6,
+    "alc": 38.6,
+    "fib": 20.5
+   }
+  },
+  {
+   "date": "2026-09-06",
+   "hist": {
+    "kcal": 2355.8,
+    "carbo": 354.4,
+    "prot": 198.8,
+    "fat": 28.3,
+    "alc": 0.0,
+    "fib": 51.8
+   }
+  },
+  {
+   "date": "2026-09-07",
+   "hist": {
+    "kcal": 2127.9,
+    "carbo": 340.4,
+    "prot": 152.8,
+    "fat": 10.7,
+    "alc": 2.6,
+    "fib": 26.1
+   }
+  },
+  {
+   "date": "2026-09-08",
+   "hist": {
+    "kcal": 2443.3,
+    "carbo": 423.0,
+    "prot": 194.4,
+    "fat": 7.9,
+    "alc": 0.0,
+    "fib": 40.3
+   }
+  },
+  {
+   "date": "2026-09-09",
+   "hist": {
+    "kcal": 2213.4,
+    "carbo": 383.1,
+    "prot": 141.2,
+    "fat": 7.6,
+    "alc": 2.6,
+    "fib": 43.1
+   }
+  },
+  {
+   "date": "2026-09-10",
+   "hist": {
+    "kcal": 2493.5,
+    "carbo": 430.7,
+    "prot": 180.8,
+    "fat": 11.6,
+    "alc": 4.5,
+    "fib": 52.5
+   }
+  },
+  {
+   "date": "2026-09-11",
+   "hist": {
+    "kcal": 2305.5,
+    "carbo": 393.2,
+    "prot": 185.0,
+    "fat": 6.9,
+    "alc": 0.0,
+    "fib": 49.0
+   }
+  },
+  {
+   "date": "2026-09-12",
+   "hist": {
+    "kcal": 2248.3,
+    "carbo": 372.0,
+    "prot": 144.9,
+    "fat": 30.4,
+    "alc": 0.0,
+    "fib": 32.1
+   }
+  },
+  {
+   "date": "2026-09-13",
+   "hist": {
+    "kcal": 2050.0,
+    "carbo": 256.5,
+    "prot": 172.1,
+    "fat": 62.0,
+    "alc": 0.0,
+    "fib": 6.8
+   }
+  },
+  {
+   "date": "2026-09-14",
+   "hist": {
+    "kcal": 2305.5,
+    "carbo": 393.2,
+    "prot": 185.0,
+    "fat": 6.9,
+    "alc": 0.0,
+    "fib": 49.0
+   }
+  },
+  {
+   "date": "2026-09-15",
+   "hist": {
+    "kcal": 2350.5,
+    "carbo": 332.8,
+    "prot": 144.8,
+    "fat": 19.9,
+    "alc": 2.6,
+    "fib": 20.5
+   }
+  },
+  {
+   "date": "2026-09-16",
+   "hist": {
+    "kcal": 2190.0,
+    "carbo": 256.0,
+    "prot": 169.3,
+    "fat": 52.8,
+    "alc": 20.1,
+    "fib": 5.0
+   }
+  },
+  {
+   "date": "2026-09-17",
+   "hist": {
+    "kcal": 2140.0,
+    "carbo": 297.0,
+    "prot": 136.5,
+    "fat": 40.7,
+    "alc": 5.1,
+    "fib": 20.0
+   }
+  },
+  {
+   "date": "2026-09-18",
+   "hist": {
+    "kcal": 2165.2,
+    "carbo": 303.4,
+    "prot": 173.1,
+    "fat": 18.3,
+    "alc": 5.2,
+    "fib": 27.7
+   }
+  },
+  {
+   "date": "2026-09-19",
+   "hist": {
+    "kcal": 2247.5,
+    "carbo": 359.6,
+    "prot": 136.3,
+    "fat": 5.7,
+    "alc": 22.5,
+    "fib": 40.3
+   }
+  },
+  {
+   "date": "2026-09-20",
+   "hist": {
+    "kcal": 2348.6,
+    "carbo": 377.9,
+    "prot": 150.7,
+    "fat": 13.3,
+    "alc": 1.3,
+    "fib": 48.7
+   }
+  },
+  {
+   "date": "2026-09-21",
+   "hist": {
+    "kcal": 2308.8,
+    "carbo": 386.8,
+    "prot": 180.6,
+    "fat": 7.6,
+    "alc": 2.6,
+    "fib": 48.6
+   }
+  },
+  {
+   "date": "2026-09-22",
+   "hist": {
+    "kcal": 2328.8,
+    "carbo": 332.5,
+    "prot": 185.1,
+    "fat": 30.2,
+    "alc": 3.4,
+    "fib": 39.9
+   }
+  },
+  {
+   "date": "2026-09-23",
+   "hist": {
+    "kcal": 2348.1,
+    "carbo": 392.7,
+    "prot": 163.0,
+    "fat": 6.8,
+    "alc": 0.0,
+    "fib": 68.5
+   }
+  },
+  {
+   "date": "2026-09-24",
+   "hist": {
+    "kcal": 2343.5,
+    "carbo": 361.6,
+    "prot": 195.7,
+    "fat": 22.1,
+    "alc": 0.0,
+    "fib": 74.8
+   }
+  },
+  {
+   "date": "2026-09-25",
+   "hist": {
+    "kcal": 2552.9,
+    "carbo": 389.4,
+    "prot": 202.0,
+    "fat": 7.2,
+    "alc": 15.4,
+    "fib": 54.7
+   }
+  },
+  {
+   "date": "2026-09-26",
+   "hist": {
+    "kcal": 2191.8,
+    "carbo": 393.6,
+    "prot": 163.0,
+    "fat": 8.6,
+    "alc": 13.5,
+    "fib": 56.0
+   }
+  },
+  {
+   "date": "2026-09-27",
+   "hist": {
+    "kcal": 2135.3,
+    "carbo": 324.8,
+    "prot": 232.4,
+    "fat": 16.5,
+    "alc": 1.3,
+    "fib": 50.5
+   }
+  },
+  {
+   "date": "2026-09-28",
+   "hist": {
+    "kcal": 2292.6,
+    "carbo": 419.9,
+    "prot": 200.5,
+    "fat": 12.0,
+    "alc": 0.0,
+    "fib": 63.5
+   }
+  },
+  {
+   "date": "2026-09-29",
+   "hist": {
+    "kcal": 2063.0,
+    "carbo": 298.9,
+    "prot": 166.1,
+    "fat": 8.0,
+    "alc": 25.7,
+    "fib": 47.4
+   }
+  },
+  {
+   "date": "2026-09-30",
+   "hist": {
+    "kcal": 2256.3,
+    "carbo": 382.4,
+    "prot": 177.7,
+    "fat": 12.0,
+    "alc": 2.4,
+    "fib": 35.9
+   }
+  },
+  {
+   "date": "2026-10-01",
+   "hist": {
+    "kcal": 2236.0,
+    "carbo": 342.8,
+    "prot": 196.7,
+    "fat": 12.5,
+    "alc": 0.0,
+    "fib": 58.2
+   }
+  },
+  {
+   "date": "2026-10-02",
+   "hist": {
+    "kcal": 2376.4,
+    "carbo": 392.5,
+    "prot": 195.5,
+    "fat": 13.3,
+    "alc": 0.9,
+    "fib": 60.6
+   }
+  },
+  {
+   "date": "2026-10-03",
+   "hist": {
+    "kcal": 2295.7,
+    "carbo": 364.3,
+    "prot": 169.8,
+    "fat": 18.5,
+    "alc": 19.3,
+    "fib": 39.9
+   }
+  },
+  {
+   "date": "2026-10-04",
+   "hist": {
+    "kcal": 2231.0,
+    "carbo": 392.1,
+    "prot": 172.3,
+    "fat": 7.1,
+    "alc": 1.3,
+    "fib": 62.1
+   }
+  },
+  {
+   "date": "2026-10-05",
+   "hist": {
+    "kcal": 2114.5,
+    "carbo": 371.1,
+    "prot": 153.2,
+    "fat": 13.7,
+    "alc": 3.9,
+    "fib": 45.0
+   }
+  },
+  {
+   "date": "2026-10-06",
+   "hist": {
+    "kcal": 2468.5,
+    "carbo": 463.9,
+    "prot": 150.0,
+    "fat": 5.2,
+    "alc": 0.0,
+    "fib": 56.9
+   }
+  },
+  {
+   "date": "2026-10-07",
+   "hist": {
+    "kcal": 2260.3,
+    "carbo": 332.3,
+    "prot": 177.2,
+    "fat": 6.1,
+    "alc": 0.0,
+    "fib": 71.7
+   }
+  },
+  {
+   "date": "2026-10-08",
+   "hist": {
+    "kcal": 2223.4,
+    "carbo": 415.8,
+    "prot": 144.3,
+    "fat": 8.1,
+    "alc": 0.0,
+    "fib": 60.3
+   }
+  },
+  {
+   "date": "2026-10-09",
+   "hist": {
+    "kcal": 2029.4,
+    "carbo": 343.9,
+    "prot": 173.0,
+    "fat": 9.8,
+    "alc": 2.1,
+    "fib": 47.3
+   }
+  },
+  {
+   "date": "2026-10-10",
+   "hist": {
+    "kcal": 2052.9,
+    "carbo": 302.6,
+    "prot": 85.4,
+    "fat": 31.5,
+    "alc": 19.3,
+    "fib": 41.3
+   }
+  },
+  {
+   "date": "2026-10-11",
+   "hist": {
+    "kcal": 2239.5,
+    "carbo": 323.4,
+    "prot": 160.2,
+    "fat": 55.6,
+    "alc": 16.7,
+    "fib": 28.8
+   }
+  },
+  {
+   "date": "2026-10-12",
+   "hist": {
+    "kcal": 1947.5,
+    "carbo": 278.1,
+    "prot": 98.9,
+    "fat": 30.0,
+    "alc": 78.0,
+    "fib": 34.8
+   }
+  },
+  {
+   "date": "2026-10-13",
+   "hist": {
+    "kcal": 2066.5,
+    "carbo": 363.5,
+    "prot": 102.7,
+    "fat": 20.1,
+    "alc": 12.4,
+    "fib": 45.1
+   }
+  },
+  {
+   "date": "2026-10-14",
+   "hist": {
+    "kcal": 2299.9,
+    "carbo": 371.7,
+    "prot": 168.8,
+    "fat": 10.6,
+    "alc": 0.0,
+    "fib": 65.0
+   }
+  },
+  {
+   "date": "2026-10-15",
+   "hist": {
+    "kcal": 2454.4,
+    "carbo": 397.6,
+    "prot": 191.8,
+    "fat": 7.8,
+    "alc": 0.0,
+    "fib": 73.3
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "hist": {
+    "kcal": 2282.1,
+    "carbo": 390.3,
+    "prot": 168.6,
+    "fat": 9.5,
+    "alc": 0.0,
+    "fib": 59.6
+   }
+  },
+  {
+   "date": "2026-10-17",
+   "hist": {
+    "kcal": 2101.5,
+    "carbo": 284.9,
+    "prot": 120.9,
+    "fat": 14.9,
+    "alc": 51.2,
+    "fib": 25.1
+   }
+  },
+  {
+   "date": "2026-10-18",
+   "hist": {
+    "kcal": 2292.3,
+    "carbo": 310.7,
+    "prot": 206.3,
+    "fat": 34.2,
+    "alc": 0.0,
+    "fib": 39.0
+   }
+  },
+  {
+   "date": "2026-10-19",
+   "hist": {
+    "kcal": 2292.6,
+    "carbo": 389.7,
+    "prot": 162.2,
+    "fat": 7.2,
+    "alc": 0.0,
+    "fib": 64.0
+   }
+  },
+  {
+   "date": "2026-10-20",
+   "hist": {
+    "kcal": 2174.0,
+    "carbo": 364.7,
+    "prot": 137.7,
+    "fat": 19.4,
+    "alc": 3.0,
+    "fib": 41.1
+   }
+  },
+  {
+   "date": "2026-10-21",
+   "hist": {
+    "kcal": 2292.8,
+    "carbo": 347.9,
+    "prot": 207.0,
+    "fat": 12.9,
+    "alc": 0.0,
+    "fib": 63.5
+   }
+  },
+  {
+   "date": "2026-10-22",
+   "hist": {
+    "kcal": 2206.0,
+    "carbo": 373.5,
+    "prot": 146.5,
+    "fat": 17.5,
+    "alc": 2.6,
+    "fib": 39.4
+   }
+  },
+  {
+   "date": "2026-10-23",
+   "hist": {
+    "kcal": 2221.7,
+    "carbo": 361.6,
+    "prot": 179.0,
+    "fat": 16.7,
+    "alc": 4.7,
+    "fib": 46.1
+   }
+  },
+  {
+   "date": "2026-10-24",
+   "hist": {
+    "kcal": 2262.0,
+    "carbo": 438.6,
+    "prot": 132.1,
+    "fat": 6.5,
+    "alc": 0.0,
+    "fib": 55.7
+   }
+  },
+  {
+   "date": "2026-10-25",
+   "hist": {
+    "kcal": 2470.1,
+    "carbo": 384.4,
+    "prot": 184.0,
+    "fat": 10.8,
+    "alc": 13.5,
+    "fib": 65.1
+   }
+  },
+  {
+   "date": "2026-10-26",
+   "hist": {
+    "kcal": 2075.5,
+    "carbo": 364.6,
+    "prot": 143.7,
+    "fat": 16.9,
+    "alc": 12.9,
+    "fib": 62.0
+   }
+  },
+  {
+   "date": "2026-10-27",
+   "hist": {
+    "kcal": 2436.5,
+    "carbo": 423.5,
+    "prot": 166.1,
+    "fat": 5.6,
+    "alc": 0.0,
+    "fib": 63.5
+   }
+  },
+  {
+   "date": "2026-10-28",
+   "hist": {
+    "kcal": 1933.5,
+    "carbo": 326.4,
+    "prot": 129.5,
+    "fat": 9.6,
+    "alc": 0.0,
+    "fib": 60.7
+   }
+  },
+  {
+   "date": "2026-10-29",
+   "hist": {
+    "kcal": 2375.8,
+    "carbo": 436.8,
+    "prot": 154.6,
+    "fat": 8.5,
+    "alc": 0.0,
+    "fib": 72.2
+   }
+  },
+  {
+   "date": "2026-10-30",
+   "hist": {
+    "kcal": 2028.3,
+    "carbo": 255.1,
+    "prot": 160.2,
+    "fat": 31.0,
+    "alc": 25.7,
+    "fib": 23.9
+   }
+  },
+  {
+   "date": "2026-10-31",
+   "hist": {
+    "kcal": 2366.3,
+    "carbo": 359.8,
+    "prot": 231.5,
+    "fat": 14.9,
+    "alc": 0.6,
+    "fib": 47.0
+   }
+  },
+  {
+   "date": "2026-11-01",
+   "hist": {
+    "kcal": 2170.2,
+    "carbo": 390.1,
+    "prot": 177.0,
+    "fat": 7.0,
+    "alc": 0.0,
+    "fib": 63.9
+   }
+  },
+  {
+   "date": "2026-11-02",
+   "hist": {
+    "kcal": 2170.2,
+    "carbo": 390.1,
+    "prot": 177.0,
+    "fat": 7.0,
+    "alc": 0.0,
+    "fib": 63.9
+   }
+  },
+  {
+   "date": "2026-11-03",
+   "hist": {
+    "kcal": 2373.0,
+    "carbo": 427.1,
+    "prot": 166.0,
+    "fat": 9.2,
+    "alc": 0.0,
+    "fib": 74.5
+   }
+  },
+  {
+   "date": "2026-11-04",
+   "hist": {
+    "kcal": 2113.1,
+    "carbo": 371.0,
+    "prot": 138.4,
+    "fat": 17.4,
+    "alc": 0.0,
+    "fib": 44.3
+   }
+  },
+  {
+   "date": "2026-11-05",
+   "hist": {
+    "kcal": 2540.6,
+    "carbo": 471.4,
+    "prot": 146.5,
+    "fat": 12.2,
+    "alc": 0.0,
+    "fib": 77.0
+   }
+  },
+  {
+   "date": "2026-11-06",
+   "hist": {
+    "kcal": 2173.2,
+    "carbo": 381.0,
+    "prot": 165.5,
+    "fat": 7.6,
+    "alc": 0.0,
+    "fib": 62.4
+   }
+  },
+  {
+   "date": "2026-11-07",
+   "hist": {
+    "kcal": 2460.0,
+    "carbo": 489.5,
+    "prot": 153.8,
+    "fat": 5.4,
+    "alc": 0.0,
+    "fib": 68.2
+   }
+  },
+  {
+   "date": "2026-11-08",
+   "hist": {
+    "kcal": 2117.9,
+    "carbo": 327.5,
+    "prot": 177.2,
+    "fat": 24.5,
+    "alc": 0.0,
+    "fib": 36.0
+   }
+  },
+  {
+   "date": "2026-11-09",
+   "hist": {
+    "kcal": 2271.7,
+    "carbo": 425.4,
+    "prot": 143.3,
+    "fat": 6.2,
+    "alc": 9.0,
+    "fib": 59.7
+   }
+  },
+  {
+   "date": "2026-11-10",
+   "hist": {
+    "kcal": 2294.7,
+    "carbo": 390.2,
+    "prot": 146.0,
+    "fat": 21.3,
+    "alc": 0.0,
+    "fib": 59.0
+   }
+  },
+  {
+   "date": "2026-11-11",
+   "hist": {
+    "kcal": 2559.0,
+    "carbo": 445.3,
+    "prot": 200.0,
+    "fat": 11.1,
+    "alc": 0.0,
+    "fib": 65.1
+   }
+  },
+  {
+   "date": "2026-11-12",
+   "hist": {
+    "kcal": 2316.7,
+    "carbo": 351.4,
+    "prot": 125.6,
+    "fat": 33.3,
+    "alc": 38.6,
+    "fib": 46.1
+   }
+  },
+  {
+   "date": "2026-11-13",
+   "hist": {
+    "kcal": 2390.5,
+    "carbo": 503.5,
+    "prot": 124.9,
+    "fat": 4.1,
+    "alc": 0.0,
+    "fib": 73.4
+   }
+  },
+  {
+   "date": "2026-11-14",
+   "hist": {
+    "kcal": 1837.3,
+    "carbo": 322.2,
+    "prot": 86.1,
+    "fat": 3.8,
+    "alc": 24.8,
+    "fib": 31.6
+   }
+  },
+  {
+   "date": "2026-11-15",
+   "hist": {
+    "kcal": 2266.9,
+    "carbo": 340.0,
+    "prot": 186.2,
+    "fat": 22.7,
+    "alc": 0.0,
+    "fib": 39.6
+   }
+  },
+  {
+   "date": "2026-11-16",
+   "hist": {
+    "kcal": 2565.4,
+    "carbo": 457.3,
+    "prot": 173.7,
+    "fat": 9.2,
+    "alc": 0.0,
+    "fib": 76.8
+   }
+  },
+  {
+   "date": "2026-11-17",
+   "hist": {
+    "kcal": 1877.7,
+    "carbo": 327.5,
+    "prot": 144.8,
+    "fat": 7.8,
+    "alc": 0.0,
+    "fib": 58.2
+   }
+  },
+  {
+   "date": "2026-11-18",
+   "hist": {
+    "kcal": 2544.1,
+    "carbo": 500.3,
+    "prot": 150.5,
+    "fat": 6.9,
+    "alc": 0.0,
+    "fib": 85.5
+   }
+  },
+  {
+   "date": "2026-11-19",
+   "hist": {
+    "kcal": 2366.4,
+    "carbo": 365.6,
+    "prot": 136.9,
+    "fat": 6.4,
+    "alc": 0.0,
+    "fib": 67.3
+   }
+  },
+  {
+   "date": "2026-11-20",
+   "hist": {
+    "kcal": 2334.8,
+    "carbo": 425.2,
+    "prot": 174.6,
+    "fat": 6.3,
+    "alc": 0.0,
+    "fib": 73.8
+   }
+  },
+  {
+   "date": "2026-11-21",
+   "hist": {
+    "kcal": 2158.5,
+    "carbo": 360.8,
+    "prot": 170.8,
+    "fat": 9.8,
+    "alc": 27.0,
+    "fib": 44.6
+   }
+  },
+  {
+   "date": "2026-11-22",
+   "hist": {
+    "kcal": 2226.5,
+    "carbo": 323.3,
+    "prot": 202.8,
+    "fat": 18.0,
+    "alc": 0.0,
+    "fib": 45.0
+   }
+  },
+  {
+   "date": "2026-11-23",
+   "hist": {
+    "kcal": 2478.5,
+    "carbo": 432.8,
+    "prot": 180.4,
+    "fat": 12.0,
+    "alc": 0.0,
+    "fib": 75.2
+   }
+  },
+  {
+   "date": "2026-11-24",
+   "hist": {
+    "kcal": 2345.8,
+    "carbo": 401.0,
+    "prot": 157.4,
+    "fat": 10.2,
+    "alc": 14.3,
+    "fib": 65.7
+   }
+  },
+  {
+   "date": "2026-11-25",
+   "hist": {
+    "kcal": 2195.2,
+    "carbo": 363.9,
+    "prot": 144.1,
+    "fat": 18.3,
+    "alc": 0.0,
+    "fib": 46.5
+   }
+  },
+  {
+   "date": "2026-11-26",
+   "hist": {
+    "kcal": 2481.5,
+    "carbo": 396.3,
+    "prot": 201.4,
+    "fat": 19.0,
+    "alc": 0.0,
+    "fib": 59.0
+   }
+  },
+  {
+   "date": "2026-11-27",
+   "hist": {
+    "kcal": 2048.2,
+    "carbo": 366.0,
+    "prot": 126.6,
+    "fat": 7.2,
+    "alc": 13.5,
+    "fib": 44.4
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "hist": {
+    "kcal": 2052.0,
+    "carbo": 238.3,
+    "prot": 136.8,
+    "fat": 36.3,
+    "alc": 32.1,
+    "fib": 11.6
+   }
+  },
+  {
+   "date": "2026-11-29",
+   "hist": {
+    "kcal": 2389.4,
+    "carbo": 388.9,
+    "prot": 176.7,
+    "fat": 18.6,
+    "alc": 0.0,
+    "fib": 52.6
+   }
+  },
+  {
+   "date": "2026-11-30",
+   "hist": {
+    "kcal": 1966.5,
+    "carbo": 314.1,
+    "prot": 147.0,
+    "fat": 13.6,
+    "alc": 0.0,
+    "fib": 35.8
+   }
+  },
+  {
+   "date": "2026-12-01",
+   "hist": {
+    "kcal": 2300.4,
+    "carbo": 453.3,
+    "prot": 114.7,
+    "fat": 16.6,
+    "alc": 0.0,
+    "fib": 67.2
+   }
+  },
+  {
+   "date": "2026-12-02",
+   "hist": {
+    "kcal": 2244.5,
+    "carbo": 354.4,
+    "prot": 138.0,
+    "fat": 14.4,
+    "alc": 32.1,
+    "fib": 40.7
+   }
+  },
+  {
+   "date": "2026-12-03",
+   "hist": {
+    "kcal": 2469.5,
+    "carbo": 474.0,
+    "prot": 152.9,
+    "fat": 4.9,
+    "alc": 0.0,
+    "fib": 87.4
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "hist": {
+    "kcal": 2130.1,
+    "carbo": 401.7,
+    "prot": 163.4,
+    "fat": 8.0,
+    "alc": 0.0,
+    "fib": 54.5
+   }
+  },
+  {
+   "date": "2026-12-05",
+   "hist": {
+    "kcal": 2003.5,
+    "carbo": 362.2,
+    "prot": 107.9,
+    "fat": 13.7,
+    "alc": 0.0,
+    "fib": 36.7
+   }
+  },
+  {
+   "date": "2026-12-06",
+   "hist": {
+    "kcal": 1641.5,
+    "carbo": 330.3,
+    "prot": 124.6,
+    "fat": 6.9,
+    "alc": 0.0,
+    "fib": 43.2
+   }
+  },
+  {
+   "date": "2026-12-07",
+   "hist": {
+    "kcal": 2257.5,
+    "carbo": 319.6,
+    "prot": 157.6,
+    "fat": 52.1,
+    "alc": 0.0,
+    "fib": 25.8
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "hist": {
+    "kcal": 1774.0,
+    "carbo": 340.8,
+    "prot": 156.2,
+    "fat": 7.5,
+    "alc": 0.0,
+    "fib": 47.3
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "hist": {
+    "kcal": 2464.2,
+    "carbo": 468.9,
+    "prot": 138.5,
+    "fat": 12.8,
+    "alc": 0.0,
+    "fib": 91.4
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "hist": {
+    "kcal": 2000.2,
+    "carbo": 341.1,
+    "prot": 152.9,
+    "fat": 18.9,
+    "alc": 0.0,
+    "fib": 44.8
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "hist": {
+    "kcal": 1980.9,
+    "carbo": 434.6,
+    "prot": 68.7,
+    "fat": 3.0,
+    "alc": 9.0,
+    "fib": 42.7
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "hist": {
+    "kcal": 1976.5,
+    "carbo": 440.9,
+    "prot": 68.3,
+    "fat": 3.4,
+    "alc": 38.6,
+    "fib": 54.2
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "hist": {
+    "kcal": 2217.0,
+    "carbo": 464.7,
+    "prot": 124.5,
+    "fat": 4.5,
+    "alc": 9.0,
+    "fib": 75.4
+   }
+  },
+  {
+   "date": "2026-12-14",
+   "hist": {
+    "kcal": 2466.0,
+    "carbo": 483.4,
+    "prot": 177.3,
+    "fat": 7.3,
+    "alc": 0.0,
+    "fib": 78.6
+   },
+   "steps": 14000
+  },
+  {
+   "date": "2026-12-15",
+   "hist": {
+    "kcal": 2352.1,
+    "carbo": 495.3,
+    "prot": 97.5,
+    "fat": 6.9,
+    "alc": 0.0,
+    "fib": 86.6
+   },
+   "steps": 10000
+  },
+  {
+   "date": "2026-12-16",
+   "hist": {
+    "kcal": 2182.1,
+    "carbo": 346.3,
+    "prot": 161.0,
+    "fat": 17.1,
+    "alc": 0.0,
+    "fib": 47.4
+   },
+   "steps": 8000
+  },
+  {
+   "date": "2026-12-17",
+   "hist": {
+    "kcal": 2396.3,
+    "carbo": 487.9,
+    "prot": 140.2,
+    "fat": 5.0,
+    "alc": 0.0,
+    "fib": 77.6
+   },
+   "steps": 12000
+  },
+  {
+   "date": "2026-12-18",
+   "hist": {
+    "kcal": 2158.0,
+    "carbo": 342.2,
+    "prot": 124.0,
+    "fat": 15.8,
+    "alc": 23.1,
+    "fib": 24.3
+   },
+   "steps": 12000
+  },
+  {
+   "date": "2026-12-19",
+   "hist": {
+    "kcal": 2150.5,
+    "carbo": 292.1,
+    "prot": 119.9,
+    "fat": 29.2,
+    "alc": 51.4,
+    "fib": 26.0
+   },
+   "steps": 11000
+  },
+  {
+   "date": "2026-12-20",
+   "hist": {
+    "kcal": 2243.5,
+    "carbo": 440.3,
+    "prot": 158.1,
+    "fat": 7.7,
+    "alc": 0.0,
+    "fib": 63.7
+   },
+   "steps": 13500
+  },
+  {
+   "date": "2026-12-21",
+   "hist": {
+    "kcal": 2116.8,
+    "carbo": 405.5,
+    "prot": 136.0,
+    "fat": 12.5,
+    "alc": 0.0,
+    "fib": 43.3
+   },
+   "steps": 12000
+  },
+  {
+   "date": "2026-12-22",
+   "hist": {
+    "kcal": 2243.5,
+    "carbo": 423.4,
+    "prot": 145.8,
+    "fat": 5.3,
+    "alc": 0.0,
+    "fib": 75.5
+   },
+   "steps": 10000
+  }
+ ]
+}
