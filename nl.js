@@ -7,7 +7,8 @@
 
 // Il parser capisce italiano e inglese indipendentemente dalla lingua dell'interfaccia.
 const NL_FILLERS = new Set(['di', 'del', 'della', 'dello', 'dei', 'degli', 'delle', 'd', 'con', 'e', 'il', 'lo', 'la', 'le', 'i', 'gli', 'un', 'uno', 'una', 'al', 'alla', 'allo', 'ai', 'a', 'in', 'per', 'circa', 'ho', 'mangiato', 'bevuto', 'preso',
-  'of', 'the', 'an', 'and', 'with', 'for', 'at', 'in', 'about', 'ate', 'had', 'drank', 'some']);
+  'of', 'the', 'an', 'and', 'with', 'for', 'at', 'in', 'about', 'ate', 'had', 'drank', 'some',
+  'fatto', 'fatti', 'camminato', 'oggi', 'peso', 'pesato', 'pesata', 'walked', 'did', 'my', 'was', 'is', 'are', 'were']);
 const NL_NUMWORDS = { un: 1, uno: 1, una: 1, mezzo: 0.5, mezza: 0.5, due: 2, tre: 3, quattro: 4, cinque: 5, sei: 6, sette: 7, otto: 8, nove: 9, dieci: 10,
   one: 1, half: 0.5, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
 const NL_SPOON = { cucchiaio: 10, cucchiai: 10, cucchiaino: 5, cucchiaini: 5, tablespoon: 10, tablespoons: 10, tbsp: 10, teaspoon: 5, teaspoons: 5, tsp: 5 };
@@ -73,8 +74,28 @@ function nlResolve(chunk) {
   return grams > 0 ? { food, grams: r1(grams) } : null;
 }
 
+// ─── passi e peso corporeo: "8500 passi", "ho fatto 8.500 passi", "10k steps", "peso 84,2 kg", "weight 84.2" ───
+// Il peso corporeo vale solo tra 30 e 300 kg e solo se non è seguito da g/ml ("peso 200g pollo" è un alimento).
+function nlExtractBody(text) {
+  let s = text, steps = null, weight = null;
+  const toNum = v => /^\d{1,3}([.,]\d{3})+$/.test(v) ? +v.replace(/[.,]/g, '') : parseFloat(v.replace(',', '.'));   // 8.500 / 8,500 → 8500
+  let m = s.match(/(\d[\d.,]*)\s*(k)?\s*(?:passi|steps)\b/) || s.match(/\b(?:passi|steps)\s*(?:di|:|=|è|sono|are|were)?\s*(\d[\d.,]*)\s*(k)?(?![a-z])/);
+  if (m) {
+    const n = toNum(m[1]) * (m[2] ? 1000 : 1);
+    if (n >= 100 && n <= 100000) { steps = Math.round(n); s = s.replace(m[0], ' '); }
+  }
+  m = s.match(/\b(?:peso|pesavo|pesato|pesata|weight|weigh|weighed)\s*(?:corporeo|di|è|:|=|is|of)?\s*(\d{2,3}(?:[.,]\d+)?)\s*(?:kg|kili|chili)?(?!\s*(?:g|gr|grammi|ml)\b)(?!\d)/)
+    || s.match(/(\d{2,3}(?:[.,]\d+)?)\s*(?:kg|kili|chili)\s*(?:di peso|corporei)\b/);
+  if (m) {
+    const n = parseFloat(m[1].replace(',', '.'));
+    if (n >= 30 && n <= 300) { weight = r1(n); s = s.replace(m[0], ' '); }
+  }
+  return { text: s.replace(/\s+/g, ' ').trim(), steps, weight };
+}
+
 // ─── pasto: dal testo ("a pranzo", "stasera", "alle 13") e, in mancanza, dall'orario ──────────
-const mealByHour = h => h < 10 ? 'colazione' : h < 15 ? 'pranzo' : h < 18 ? 'snack' : 'cena';
+// <10 colazione · 10–11:59 snack · 12–15:59 pranzo · 16–19:59 snack · dalle 20 cena (h = ora intera, i minuti non servono)
+const mealByHour = h => h < 10 ? 'colazione' : h < 12 ? 'snack' : h < 16 ? 'pranzo' : h < 20 ? 'snack' : 'cena';
 const NL_MEAL_WORDS = [
   [/\b(?:a |per |dopo |prima di |at |for |after |before )?(?:colazione|breakfast)\b|\bstamattina\b|\bstamane\b|\bquesta mattina\b|\bdi mattina\b|\bthis morning\b|\bmorning\b/, 'colazione'],
   [/\b(?:a |per |dopo |prima di |at |for |after |before )?(?:pranzo|lunch)\b|\bpranzato\b|\bmezzogiorno\b|\bnoon\b/, 'pranzo'],
@@ -98,7 +119,8 @@ function parseNatural(text) {
   if (/\b(?:ieri|yesterday)\b/.test(t)) { date = addDays(today(), -1); t = t.replace(/\b(?:ieri|yesterday)\b/, ' '); }
   else if (/\b(?:oggi|today)\b/.test(t)) { date = today(); t = t.replace(/\b(?:oggi|today)\b/, ' '); }
 
-  const chunks = t.split(/[;\n+]|,(?!\d)/).map(c => nlMealMarker(c.trim())).filter(c => c.meal || c.text);
+  const body = nlExtractBody(t); t = body.text;
+  const chunks = t.split(/[;\n+]|,(?!\d)/).map(c => nlMealMarker(c.trim().replace(/^(?:e|and)\s+|\s+(?:e|and)$/g, ''))).filter(c => c.meal || c.text);
   const first = chunks.find(c => c.meal)?.meal;
   const dflt = first || (date === today() ? mealByHour(new Date().getHours()) : 'snack');
   const viaText = !!first;
@@ -107,7 +129,7 @@ function parseNatural(text) {
   let cur = dflt;
   chunks.forEach(c => {
     if (c.meal) cur = c.meal;
-    if (!c.text) return;
+    if (!c.text || (!nlTokens(c.text).length && !/\d/.test(c.text))) return;          // resti come "ho fatto" dopo aver tolto i passi
     const meal = cur, add = (r, txt) => r ? resolved.push({ ...r, meal }) : unresolved.push({ text: txt, meal, ...nlHint(txt) });
     const whole = nlResolve(c.text);
     if (whole) return add(whole);
@@ -115,7 +137,7 @@ function parseNatural(text) {
     if (parts.length < 2) return add(null, c.text);
     parts.forEach(p => add(nlResolve(p), p));
   });
-  return { date, resolved, unresolved, viaText };
+  return { date, resolved, unresolved, viaText, steps: body.steps, weight: body.weight };
 }
 
 // ─── Gemini ──────────────────────────────────────────────────────────────────
@@ -261,9 +283,13 @@ async function addNatural(text) {
   // una richiesta in coda per ogni pasto, così Gemini non perde l'informazione sul pasto
   for (const meal of [...new Set(p.unresolved.map(u => u.meal))]) await enqueue(p.unresolved.filter(u => u.meal === meal).map(({ text, grams, count }) => ({ text, grams, count })), p.date, meal);
   if (p.unresolved.length) processQueue();
+  if (p.steps != null || p.weight != null) await setDay(p.date, { date: p.date, ...(p.steps != null && { steps: p.steps }), ...(p.weight != null && { weight: p.weight }) });
   S.ui.date = p.date;
-  const meals = [...new Set([...p.resolved, ...p.unresolved].map(x => mealLabel(x.meal)))].join(', ');
-  toast(`${t('nl_done', { n: p.resolved.length })}${p.unresolved.length ? t('nl_queued', { q: p.unresolved.length }) : ''} · ${meals}${p.viaText ? '' : t('nl_by_time')}`);
+  const meals = [...new Set([...p.resolved, ...p.unresolved].map(x => mealLabel(x.meal)))].join(', '), bits = [];
+  if (p.resolved.length || p.unresolved.length) bits.push(`${t('nl_done', { n: p.resolved.length })}${p.unresolved.length ? t('nl_queued', { q: p.unresolved.length }) : ''} · ${meals}${p.viaText ? '' : t('nl_by_time')}`);
+  if (p.steps != null) bits.push(t('nl_steps', { n: fmtN(p.steps) }));
+  if (p.weight != null) bits.push(t('nl_weight', { n: fmtN(p.weight, 1) }));
+  toast(bits.join(' · ') || t('nl_nothing'));
   render();
 }
 

@@ -4,7 +4,7 @@
 // aggiorna automaticamente Analisi. Nessun passaggio "notturno".
 // File: i18n.js (stringhe/locale) · nl.js (testo libero, voce, Gemini) · analysis.js (Analisi, grafici, calendario)
 
-const APP_VERSION = '2.0';   // tenere allineata a VERSION in sw.js
+const APP_VERSION = '2.2';   // tenere allineata a VERSION in sw.js
 const MEALS = ['colazione', 'pranzo', 'cena', 'snack'];          // id salvati nei dati: NON tradurli, si traducono solo le etichette
 const MEAL_ICON = { colazione: '☕', pranzo: '🍝', cena: '🌙', snack: '🍎' };
 const MACROS = [['carbo', null, 'g'], ['prot', null, 'g'], ['fat', null, 'g'], ['alc', null, 'g'], ['fib', null, 'g']];
