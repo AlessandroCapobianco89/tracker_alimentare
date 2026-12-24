@@ -1,5 +1,5 @@
 // Cache-first: l'app funziona offline. Cambiare VERSION a ogni rilascio per forzare l'aggiornamento.
-const VERSION = 'tracker-v2';
+const VERSION = 'tracker-v1.5';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'nl.js', 'chart.umd.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {

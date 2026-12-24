@@ -3,7 +3,8 @@
 // Tutti i totali giornalieri e mensili sono DERIVATI dalle voci: modificare un giorno
 // aggiorna automaticamente il mese. Nessun passaggio "notturno".
 
-const MEALS = [['colazione', 'Colazione'], ['pranzo', 'Pranzo'], ['cena', 'Cena'], ['snack', 'Snack']];
+const APP_VERSION = '1.5';   // tenere allineata a VERSION in sw.js
+const MEALS =[['colazione', 'Colazione'], ['pranzo', 'Pranzo'], ['cena', 'Cena'], ['snack', 'Snack']];
 const MESI = ['Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno', 'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'];
 const MACROS = [['carbo', 'Carbo', 'g'], ['prot', 'Proteine', 'g'], ['fat', 'Grassi', 'g'], ['alc', 'Alcool', 'g'], ['fib', 'Fibre', 'g']];
 const KEYS = ['kcal', 'carbo', 'prot', 'fat', 'alc', 'fib'];
@@ -175,7 +176,7 @@ function viewDay() {
       <div><label>⚖️ Peso (kg)</label><input id="weight" type="number" inputmode="decimal" step="0.1" value="${t.weight ?? ''}"></div></div></div>
     ${nlCard()}${queueCard()}
     ${meals}
-    <div class="row"><button data-act="copyprev">Copia voci da ieri</button></div>`;
+    <div class="row"><button data-act="copyprev">Copia voci dal giorno precedente (${new Date(addDays(date, -1) + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'short' })})</button></div>`;
 }
 
 function viewMonth() {
@@ -248,7 +249,8 @@ function viewSettings() {
     <h2>💾 Backup</h2>
     <div class="card"><p class="mut">Ultimo backup: ${last ? new Date(last).toLocaleString('it-IT') : 'mai'} ${stale ? '⚠️' : ''}<br>I dati sono solo su questo telefono: fai un backup ogni tanto.</p>
       <div class="row"><button class="pri" data-act="export">Esporta JSON</button><button data-act="import">Importa JSON</button></div>
-      <input id="file" type="file" accept=".json,application/json" hidden></div>`;
+      <input id="file" type="file" accept=".json,application/json" hidden></div>
+    <p class="mut" style="text-align:center">Versione ${APP_VERSION}</p>`;
 }
 
 // ─── dialoghi ────────────────────────────────────────────────────────────────
@@ -366,12 +368,15 @@ const actions = {
   addfood: () => openFood(null),
   editfood: d => openFood(d.id),
   copyprev: async () => {
-    const prev = entriesOf(addDays(S.ui.date, -1));
-    if (!prev.length) return toast('Ieri non ha voci');
+    // dal giorno PRECEDENTE a quello visualizzato → sul giorno visualizzato
+    const from = addDays(S.ui.date, -1), prev = entriesOf(from), short = d => new Date(d + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
+    if (!prev.length) return toast(`Il ${short(from)} non ha voci`);
     for (const e of prev) { const c = { ...e, id: uid(), date: S.ui.date }; S.entries.push(c); await put('entries', c); }
+    toast(`${prev.length} voci copiate dal ${short(from)}`);
     render();
   },
   addworkout: async () => { S.settings.workouts.push({ name: 'Nuovo', kcal: 200, perWeek: 1 }); await saveSettings(); render(); },
+  mic: toggleMic,
   nladd: () => { const v = $('#nltext').value.trim(); if (v) addNatural(v); },
   qretry: async d => { const j = S.meta.queue.find(x => x.id === d.id); if (!j) return; j.status = 'pending'; j.nextTry = 0; await saveQueue(); render(); processQueue(j.id).then(render); },
   qdel: async d => { S.meta.queue = S.meta.queue.filter(x => x.id !== d.id); await saveQueue(); render(); },
