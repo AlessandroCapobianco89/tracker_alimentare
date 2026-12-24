@@ -5,9 +5,12 @@
 // 2) il resto va in una coda e viene mandato a Gemini Flash, con tentativi ripetuti nel tempo.
 // I tentativi girano mentre l'app è aperta (e alla riapertura): su Android una PWA chiusa non può eseguire codice.
 
-const NL_FILLERS = new Set(['di', 'del', 'della', 'dello', 'dei', 'degli', 'delle', 'd', 'con', 'e', 'il', 'lo', 'la', 'le', 'i', 'gli', 'un', 'uno', 'una', 'al', 'alla', 'allo', 'ai', 'a', 'in', 'per', 'circa', 'ho', 'mangiato', 'bevuto', 'preso']);
-const NL_NUMWORDS = { un: 1, uno: 1, una: 1, mezzo: 0.5, mezza: 0.5, due: 2, tre: 3, quattro: 4, cinque: 5, sei: 6, sette: 7, otto: 8, nove: 9, dieci: 10 };
-const NL_SPOON = { cucchiaio: 10, cucchiai: 10, cucchiaino: 5, cucchiaini: 5 };
+// Il parser capisce italiano e inglese indipendentemente dalla lingua dell'interfaccia.
+const NL_FILLERS = new Set(['di', 'del', 'della', 'dello', 'dei', 'degli', 'delle', 'd', 'con', 'e', 'il', 'lo', 'la', 'le', 'i', 'gli', 'un', 'uno', 'una', 'al', 'alla', 'allo', 'ai', 'a', 'in', 'per', 'circa', 'ho', 'mangiato', 'bevuto', 'preso',
+  'of', 'the', 'an', 'and', 'with', 'for', 'at', 'in', 'about', 'ate', 'had', 'drank', 'some']);
+const NL_NUMWORDS = { un: 1, uno: 1, una: 1, mezzo: 0.5, mezza: 0.5, due: 2, tre: 3, quattro: 4, cinque: 5, sei: 6, sette: 7, otto: 8, nove: 9, dieci: 10,
+  one: 1, half: 0.5, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+const NL_SPOON = { cucchiaio: 10, cucchiai: 10, cucchiaino: 5, cucchiaini: 5, tablespoon: 10, tablespoons: 10, tbsp: 10, teaspoon: 5, teaspoons: 5, tsp: 5 };
 const GEMINI_DEFAULT_MODEL = 'gemini-3.5-flash-lite';
 const GEMINI_DELAYS_MIN = [1, 2, 5, 10, 15, 20, 30];     // attese dopo il 1°, 2°, … tentativo fallito (≈ 83 min in tutto)
 const GEMINI_MAX_ATTEMPTS = GEMINI_DELAYS_MIN.length + 1;
@@ -73,12 +76,12 @@ function nlResolve(chunk) {
 // ─── pasto: dal testo ("a pranzo", "stasera", "alle 13") e, in mancanza, dall'orario ──────────
 const mealByHour = h => h < 10 ? 'colazione' : h < 15 ? 'pranzo' : h < 18 ? 'snack' : 'cena';
 const NL_MEAL_WORDS = [
-  [/\b(?:a |per |dopo |prima di )?colazione\b|\bstamattina\b|\bstamane\b|\bquesta mattina\b|\bdi mattina\b/, 'colazione'],
-  [/\b(?:a |per |dopo |prima di )?pranzo\b|\bpranzato\b|\bmezzogiorno\b/, 'pranzo'],
-  [/\b(?:a |per |dopo |prima di )?cena\b|\bcenato\b|\bstasera\b|\bquesta sera\b|\bdi sera\b|\bsera\b/, 'cena'],
-  [/\b(?:a |per |come )?(?:spuntino|merenda|snack)\b|\bnel pomeriggio\b|\bpomeriggio\b/, 'snack'],
+  [/\b(?:a |per |dopo |prima di |at |for |after |before )?(?:colazione|breakfast)\b|\bstamattina\b|\bstamane\b|\bquesta mattina\b|\bdi mattina\b|\bthis morning\b|\bmorning\b/, 'colazione'],
+  [/\b(?:a |per |dopo |prima di |at |for |after |before )?(?:pranzo|lunch)\b|\bpranzato\b|\bmezzogiorno\b|\bnoon\b/, 'pranzo'],
+  [/\b(?:a |per |dopo |prima di |at |for |after |before )?(?:cena|dinner|supper)\b|\bcenato\b|\bstasera\b|\bquesta sera\b|\bdi sera\b|\bsera\b|\btonight\b|\bthis evening\b|\bevening\b/, 'cena'],
+  [/\b(?:a |per |come |as |for |a )?(?:spuntino|merenda|snack)\b|\bnel pomeriggio\b|\bpomeriggio\b|\bafternoon\b/, 'snack'],
 ];
-const NL_TIME = /\b(?:alle|ore|h)\s*(\d{1,2})(?:[:.]\d{2})?(?!\d)/;
+const NL_TIME = /\b(?:alle|ore|h|at)\s*(\d{1,2})(?:[:.]\d{2})?(?!\d)/;
 
 // Cerca un indicatore di pasto nel pezzo di frase: restituisce {meal, text senza l'indicatore}.
 function nlMealMarker(chunk) {
@@ -92,8 +95,8 @@ function nlMealMarker(chunk) {
 // i pezzi prima del primo indicatore ("pollo, riso a pranzo") prendono il pasto del primo.
 function parseNatural(text) {
   let t = String(text).toLowerCase(), date = S.ui.date;
-  if (/\bieri\b/.test(t)) { date = addDays(today(), -1); t = t.replace(/\bieri\b/, ' '); }
-  else if (/\boggi\b/.test(t)) { date = today(); t = t.replace(/\boggi\b/, ' '); }
+  if (/\b(?:ieri|yesterday)\b/.test(t)) { date = addDays(today(), -1); t = t.replace(/\b(?:ieri|yesterday)\b/, ' '); }
+  else if (/\b(?:oggi|today)\b/.test(t)) { date = today(); t = t.replace(/\b(?:oggi|today)\b/, ' '); }
 
   const chunks = t.split(/[;\n+]|,(?!\d)/).map(c => nlMealMarker(c.trim())).filter(c => c.meal || c.text);
   const first = chunks.find(c => c.meal)?.meal;
@@ -108,7 +111,7 @@ function parseNatural(text) {
     const meal = cur, add = (r, txt) => r ? resolved.push({ ...r, meal }) : unresolved.push({ text: txt, meal, ...nlHint(txt) });
     const whole = nlResolve(c.text);
     if (whole) return add(whole);
-    const parts = c.text.split(/\se\s/).map(p => p.trim()).filter(Boolean);
+    const parts = c.text.split(/\s(?:e|and)\s/).map(p => p.trim()).filter(Boolean);
     if (parts.length < 2) return add(null, c.text);
     parts.forEach(p => add(nlResolve(p), p));
   });
@@ -131,7 +134,7 @@ const jobInputs = job => job.items || [{ text: job.text }];
 
 async function geminiParse(inputs) {
   const g = S.meta.gemini || {};
-  if (!g.key) { const e = new Error('Chiave Gemini mancante'); e.fatal = e.nokey = true; throw e; }
+  if (!g.key) { const e = new Error(t('err_key_missing')); e.fatal = e.nokey = true; throw e; }
   const lines = inputs.map((it, i) => `${i + 1}. "${it.text}"` + (it.grams ? ` — PESO INDICATO: ${it.grams} g (usa esattamente questo)`
     : it.count ? ` — QUANTITÀ INDICATA: ${it.count} pezzi (grams = peso TOTALE dei ${it.count} pezzi)` : ' — nessuna quantità: stima una porzione tipica')).join('\n');
   const prompt = `Sei un assistente per un diario alimentare italiano. Per ogni riga numerata estrai gli alimenti (di solito uno, più di uno solo se la riga ne nomina chiaramente diversi).
@@ -153,7 +156,7 @@ ${lines}`;
       body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }],
         generationConfig: { temperature: 0, responseMimeType: 'application/json', responseSchema: ITEM_SCHEMA } }),
     });
-  } catch (err) { throw new Error('Rete: ' + (err.name === 'AbortError' ? 'timeout' : err.message)); }
+  } catch (err) { throw new Error(t('err_network', { e: err.name === 'AbortError' ? t('err_timeout') : err.message })); }
   finally { clearTimeout(to); }
   if (!res.ok) {
     let msg = ''; try { msg = (await res.json()).error?.message || ''; } catch { /* corpo non JSON */ }
@@ -164,24 +167,24 @@ ${lines}`;
   }
   const data = await res.json();
   const raw = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
-  if (!raw) throw new Error('Risposta vuota o bloccata');
-  let parsed; try { parsed = JSON.parse(raw); } catch { throw new Error('JSON non valido'); }
+  if (!raw) throw new Error(t('err_empty_response'));
+  let parsed; try { parsed = JSON.parse(raw); } catch { throw new Error(t('err_invalid_json')); }
   return parsed.items;
 }
 
 // Controlla tutta la risposta prima di scrivere qualsiasi cosa (o tutto o niente).
 function validateItems(items, inputs = []) {
-  if (!Array.isArray(items) || !items.length) throw new Error('Nessun alimento riconosciuto');
+  if (!Array.isArray(items) || !items.length) throw new Error(t('err_no_food'));
   const ok = (v, max) => typeof v === 'number' && isFinite(v) && v >= 0 && v <= max;
   const list = items.map(it => {
     const name = String(it.name || '').trim(), idx = Number.isInteger(it.input) ? it.input - 1 : -1;
     const fixed = inputs[idx]?.grams > 0;                       // peso dichiarato: il valore del modello conta solo come proporzione
-    if (!name || !ok(it.grams, 5000) || !(fixed || it.grams > 0)) throw new Error(`Voce non valida: ${name || '?'}`);
+    if (!name || !ok(it.grams, 5000) || !(fixed || it.grams > 0)) throw new Error(t('err_bad_item', { n: name || '?' }));
     const base = { idx, grams: it.grams > 0 ? it.grams : 1 };
     const lib = (it.library_match && findFood(it.library_match)) || findFood(name);
     if (lib) return { ...base, food: lib, name: lib.name };
     const per = { kcal: it.kcal_100, carbo: it.carbo_100, prot: it.prot_100, fat: it.fat_100, alc: it.alc_100, fib: it.fib_100 };
-    if (!ok(per.kcal, 950) || !(per.kcal > 0) || ['carbo', 'prot', 'fat', 'alc', 'fib'].some(k => !ok(per[k], 100))) throw new Error(`Valori nutrizionali non validi: ${name}`);
+    if (!ok(per.kcal, 950) || !(per.kcal > 0) || ['carbo', 'prot', 'fat', 'alc', 'fib'].some(k => !ok(per[k], 100))) throw new Error(t('err_bad_nutr', { n: name }));
     return { ...base, food: null, name, per };
   });
   // Peso dichiarato = quello detto dall'utente, ripartito tra gli alimenti della riga in proporzione alla stima.
@@ -199,7 +202,7 @@ async function applyItems(job, items) {
   for (const it of list) {
     let food = it.food;
     if (!food) {
-      food = { id: uid(), name: it.name, cat: '🤖 Stima AI', note: 'stima AI da verificare' };
+      food = { id: uid(), name: it.name, cat: '🤖 AI', note: 'AI estimate · stima AI da verificare' };
       KEYS.forEach(k => food[k] = r1(it.per[k]));
       S.foods.push(food); await put('foods', food);
     }
@@ -220,12 +223,12 @@ function enqueue(items, date, meal) {
 }
 
 async function runJob(job) {
-  if (!S.meta.gemini?.key) { job.status = 'nokey'; job.lastError = 'Chiave Gemini mancante'; return saveQueue(); }
+  if (!S.meta.gemini?.key) { job.status = 'nokey'; job.lastError = t('err_key_missing'); return saveQueue(); }
   job.attempts++;
   try {
     const n = await applyItems(job, await geminiParse(jobInputs(job)));
     S.meta.queue = S.meta.queue.filter(j => j.id !== job.id); await saveQueue();
-    toast(`🤖 ${n} aliment${n === 1 ? 'o aggiunto' : 'i aggiunti'}: ${job.text.slice(0, 30)}`);
+    toast('🤖 ' + t('q_done', { n, text: job.text.slice(0, 30) }));
   } catch (err) {
     job.lastError = err.message;
     if (err.nokey) job.status = 'nokey';
@@ -259,9 +262,8 @@ async function addNatural(text) {
   for (const meal of [...new Set(p.unresolved.map(u => u.meal))]) await enqueue(p.unresolved.filter(u => u.meal === meal).map(({ text, grams, count }) => ({ text, grams, count })), p.date, meal);
   if (p.unresolved.length) processQueue();
   S.ui.date = p.date;
-  const label = m => MEALS.find(x => x[0] === m)[1];
-  const meals = [...new Set([...p.resolved, ...p.unresolved].map(x => label(x.meal)))].join(', ');
-  toast(`${p.resolved.length} aggiunti${p.unresolved.length ? `, ${p.unresolved.length} in coda 🤖` : ''} · ${meals}${p.viaText ? '' : ' (da orario)'}`);
+  const meals = [...new Set([...p.resolved, ...p.unresolved].map(x => mealLabel(x.meal)))].join(', ');
+  toast(`${t('nl_done', { n: p.resolved.length })}${p.unresolved.length ? t('nl_queued', { q: p.unresolved.length }) : ''} · ${meals}${p.viaText ? '' : t('nl_by_time')}`);
   render();
 }
 
@@ -272,40 +274,40 @@ const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 let nlRec = null;
 
 function toggleMic() {
-  if (!SpeechRec) return toast('Dettatura non supportata: usa il microfono della tastiera');
+  if (!SpeechRec) return toast(t('mic_unsupported'));
   if (nlRec) { nlRec.stop(); return; }
   const ta = $('#nltext'), btn = $('#micbtn'), base = ta.value.trim() ? ta.value.trim() + ' ' : '';
   const rec = nlRec = new SpeechRec();
-  rec.lang = 'it-IT'; rec.interimResults = true; rec.continuous = true;
+  rec.lang = loc(); rec.interimResults = true; rec.continuous = true;
   rec.onresult = e => { ta.value = base + [...e.results].map(r => r[0].transcript).join(' ').trim(); };
-  rec.onerror = e => toast('Microfono: ' + ({ 'not-allowed': 'permesso negato', 'no-speech': 'non ho sentito nulla', 'network': 'serve la rete', 'audio-capture': 'microfono non disponibile' }[e.error] || e.error));
-  rec.onend = () => { nlRec = null; btn?.classList.remove('rec'); if (btn) btn.textContent = '🎤'; };
-  btn.classList.add('rec'); btn.textContent = '⏹';
+  rec.onerror = e => toast(t('mic_err', { e: { 'not-allowed': t('mic_denied'), 'no-speech': t('mic_nospeech'), 'network': t('mic_network'), 'audio-capture': t('mic_capture') }[e.error] || e.error }));
+  rec.onend = () => { nlRec = null; btn?.classList.remove('rec'); if (btn) { btn.textContent = '🎤'; btn.setAttribute('aria-label', t('mic')); } };
+  btn.classList.add('rec'); btn.textContent = '⏹'; btn.setAttribute('aria-label', t('mic_stop'));
   try { rec.start(); } catch { nlRec = null; }
 }
 
-const nlCard = () => `<div class="card"><label style="margin-top:0">✍️ Scrivi o detta cosa hai mangiato</label>
-  <textarea id="nltext" rows="2" placeholder="es. 200g pollo e 2 uova a pranzo, a cena pasta 100g"></textarea>
-  <div class="row sp" style="margin-top:8px"><span class="row">${SpeechRec ? '<button id="micbtn" class="ico" data-act="mic">🎤</button>' : ''}<span class="mut">Invio per aggiungere</span></span><button class="pri" data-act="nladd">Aggiungi</button></div></div>`;
+const nlCard = () => `<div class="card"><label for="nltext" style="margin-top:0">✍️ ${t('nl_label')}</label>
+  <textarea id="nltext" rows="2" placeholder="${t('nl_placeholder')}"></textarea>
+  <div class="row sp" style="margin-top:8px"><span class="row">${SpeechRec ? `<button id="micbtn" class="ico" data-act="mic" aria-label="${t('mic')}">🎤</button>` : ''}<span class="mut hint">${t('nl_hint')}</span></span><button class="pri" data-act="nladd">${t('nl_add')}</button></div></div>`;
 
 function queueCard() {
   const q = S.meta.queue || [];
   if (!q.length) return '';
-  const hm = t => new Date(t).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
-  const state = j => j.status === 'nokey' ? '🔑 serve la chiave Gemini (Impostazioni)'
-    : j.status === 'failed' ? `❌ fallito: ${esc(j.lastError || '')}`
-    : `⏳ tentativo ${j.attempts}/${GEMINI_MAX_ATTEMPTS}${j.nextTry > Date.now() ? ', prossimo alle ' + hm(j.nextTry) : ''}${j.lastError ? ' · ' + esc(j.lastError) : ''}`;
-  return `<div class="card"><b>🤖 In coda (${q.length})</b>${q.map(j => `<div style="border-top:1px solid var(--line);padding:8px 0">
-      <div>${esc(j.text)} <span class="mut">· ${j.date} · ${j.meal}</span></div><div class="mut">${state(j)}</div>
-      <div class="row" style="margin-top:6px"><button data-act="qretry" data-id="${j.id}">Riprova ora</button><button data-act="qmanual" data-id="${j.id}">A mano</button><button class="bad" data-act="qdel" data-id="${j.id}">Elimina</button></div></div>`).join('')}</div>`;
+  const hm = ms => new Date(ms).toLocaleTimeString(loc(), { hour: '2-digit', minute: '2-digit' });
+  const state = j => j.status === 'nokey' ? '🔑 ' + t('q_nokey')
+    : j.status === 'failed' ? '❌ ' + t('q_failed', { e: esc(j.lastError || '') })
+    : `⏳ ${t('q_attempt', { a: j.attempts, m: GEMINI_MAX_ATTEMPTS })}${j.nextTry > Date.now() ? t('q_next', { h: hm(j.nextTry) }) : ''}${j.lastError ? ' · ' + esc(j.lastError) : ''}`;
+  return `<div class="card"><b>🤖 ${t('q_title')} (${q.length})</b>${q.map(j => `<div class="qitem">
+      <div>${esc(j.text)} <span class="mut">· ${fmtDate(j.date, { day: 'numeric', month: 'short' })} · ${mealLabel(j.meal)}</span></div><div class="mut">${state(j)}</div>
+      <div class="row wrap" style="margin-top:6px"><button data-act="qretry" data-id="${j.id}">${t('q_retry')}</button><button data-act="qmanual" data-id="${j.id}">${t('q_manual')}</button><button class="bad" data-act="qdel" data-id="${j.id}">${t('delete')}</button></div></div>`).join('')}</div>`;
 }
 
 const geminiSettingsCard = () => {
   const g = S.meta.gemini || {};
-  return `<h2>🤖 Gemini (inserimento da testo)</h2><div class="card">
-    <label style="margin-top:0">Chiave API (da aistudio.google.com/apikey)</label><input id="g_key" type="password" autocomplete="off" value="${esc(g.key || '')}" placeholder="AIza…">
-    <label>Modello</label><input id="g_model" value="${esc(g.model || GEMINI_DEFAULT_MODEL)}">
-    <p class="mut">La chiave resta solo su questo telefono e non entra nei backup. Il testo delle frasi non risolte in locale viene inviato a Google. Se Gemini non risponde, l'app riprova per circa un'ora (mentre è aperta).</p></div>`;
+  return acc('s:gemini', false, `🤖 ${t('gem_title')}`, g.key ? '✓' : '', `
+    <label for="g_key" style="margin-top:0">${t('gem_key')}</label><input id="g_key" type="password" autocomplete="off" value="${esc(g.key || '')}" placeholder="AIza…">
+    <label for="g_model">${t('gem_model')}</label><input id="g_model" value="${esc(g.model || GEMINI_DEFAULT_MODEL)}">
+    <p class="mut">${t('gem_note')}</p>`);
 };
 
 document.addEventListener('keydown', e => {

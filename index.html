@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#0f766e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -10,17 +10,19 @@
 <title>Tracker alimentare</title>
 </head>
 <body>
-<main id="app"></main>
-<nav id="nav">
-  <button data-act="tab" data-tab="day">📅<span>Giorno</span></button>
-  <button data-act="tab" data-tab="month">📊<span>Mese</span></button>
-  <button data-act="tab" data-tab="foods">📚<span>Alimenti</span></button>
-  <button data-act="tab" data-tab="settings">⚙️<span>Impostazioni</span></button>
+<main id="app"><div class="skel"><i></i><i></i><i class="short"></i><i></i></div></main>
+<nav id="nav" aria-label="Navigazione">
+  <button data-act="tab" data-tab="day"><span class="ni" aria-hidden="true">📅</span><span data-i="nav_day">Giorno</span></button>
+  <button data-act="tab" data-tab="analysis"><span class="ni" aria-hidden="true">📊</span><span data-i="nav_analysis">Analisi</span></button>
+  <button data-act="tab" data-tab="foods"><span class="ni" aria-hidden="true">📚</span><span data-i="nav_foods">Alimenti</span></button>
+  <button data-act="tab" data-tab="settings"><span class="ni" aria-hidden="true">⚙️</span><span data-i="nav_settings">Impostazioni</span></button>
 </nav>
 <dialog id="dlg"></dialog>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <script src="chart.umd.js"></script>
+<script src="i18n.js"></script>
 <script src="nl.js"></script>
+<script src="analysis.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
