@@ -34,7 +34,7 @@ const I18N = {
     apply: 'Applica', cancel: 'Annulla', save: 'Salva', delete: 'Elimina', saved: 'Salvato',
     // dettatura / testo libero
     nl_label: 'Scrivi o detta cosa hai mangiato', nl_placeholder: 'es. 200g pollo e 2 uova a pranzo, 8500 passi, peso 84,2',
-    nl_steps: 'passi {n}', nl_weight: 'peso {n} kg', nl_nothing: 'Non ho capito: riprova o aggiungi a mano',
+    nl_steps: 'passi {n}', nl_weight: 'peso {n} kg', was: 'era', nl_nothing: 'Non ho capito: riprova o aggiungi a mano',
     nl_hint: 'Invio per aggiungere', nl_add: 'Aggiungi', mic: 'Detta', mic_stop: 'Ferma',
     mic_unsupported: 'Dettatura non supportata: usa il microfono della tastiera',
     mic_err: 'Microfono: {e}', mic_denied: 'permesso negato', mic_nospeech: 'non ho sentito nulla', mic_network: 'serve la rete', mic_capture: 'microfono non disponibile',
@@ -94,7 +94,7 @@ const I18N = {
     pk_future_note: 'Future dates cannot be selected.', pk_too_long: 'Range too long: {n} days maximum.',
     apply: 'Apply', cancel: 'Cancel', save: 'Save', delete: 'Delete', saved: 'Saved',
     nl_label: 'Type or dictate what you ate', nl_placeholder: 'e.g. 200g chicken and 2 eggs at lunch, 8500 steps, weight 84.2',
-    nl_steps: 'steps {n}', nl_weight: 'weight {n} kg', nl_nothing: 'Not understood: try again or add manually',
+    nl_steps: 'steps {n}', nl_weight: 'weight {n} kg', was: 'was', nl_nothing: 'Not understood: try again or add manually',
     nl_hint: 'Enter to add', nl_add: 'Add', mic: 'Dictate', mic_stop: 'Stop',
     mic_unsupported: "Dictation not supported: use your keyboard's microphone",
     mic_err: 'Microphone: {e}', mic_denied: 'permission denied', mic_nospeech: "didn't hear anything", mic_network: 'network needed', mic_capture: 'microphone unavailable',

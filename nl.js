@@ -8,7 +8,7 @@
 // Il parser capisce italiano e inglese indipendentemente dalla lingua dell'interfaccia.
 const NL_FILLERS = new Set(['di', 'del', 'della', 'dello', 'dei', 'degli', 'delle', 'd', 'con', 'e', 'il', 'lo', 'la', 'le', 'i', 'gli', 'un', 'uno', 'una', 'al', 'alla', 'allo', 'ai', 'a', 'in', 'per', 'circa', 'ho', 'mangiato', 'bevuto', 'preso',
   'of', 'the', 'an', 'and', 'with', 'for', 'at', 'in', 'about', 'ate', 'had', 'drank', 'some',
-  'fatto', 'fatti', 'camminato', 'oggi', 'peso', 'pesato', 'pesata', 'walked', 'did', 'my', 'was', 'is', 'are', 'were']);
+  'fatto', 'fatti', 'camminato', 'oggi', 'peso', 'pesato', 'pesata', 'mi', 'sono', 'sto', 'pesavo', 'sul', 'sulla', 'bilancia', 'scala', 'walked', 'did', 'my', 'was', 'is', 'are', 'were']);
 const NL_NUMWORDS = { un: 1, uno: 1, una: 1, mezzo: 0.5, mezza: 0.5, due: 2, tre: 3, quattro: 4, cinque: 5, sei: 6, sette: 7, otto: 8, nove: 9, dieci: 10,
   one: 1, half: 0.5, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
 const NL_SPOON = { cucchiaio: 10, cucchiai: 10, cucchiaino: 5, cucchiaini: 5, tablespoon: 10, tablespoons: 10, tbsp: 10, teaspoon: 5, teaspoons: 5, tsp: 5 };
@@ -74,20 +74,36 @@ function nlResolve(chunk) {
   return grams > 0 ? { food, grams: r1(grams) } : null;
 }
 
+// Più alimenti senza separatori ("200g pollo 150g riso 100g broccoli" oppure "pollo 200g riso 150g"):
+// se compaiono più quantità in grammi si spezza in un pezzo per quantità, così ogni peso resta legato al suo alimento.
+function nlSplitByQty(text) {
+  const ms = [...text.matchAll(/\d+(?:[.,]\d+)?\s*(?:kg|gr|g|ml|l)\b/g)];
+  if (ms.length < 2) return [text];
+  const cuts = /^\s*\d/.test(text) ? ms.slice(1).map(m => m.index)                       // quantità prima del nome: si taglia prima di ogni quantità
+    : ms.slice(0, -1).map(m => m.index + m[0].length);                                       // nome prima della quantità: si taglia dopo ogni quantità
+  const b = [0, ...cuts, text.length];
+  return b.slice(0, -1).map((start, i) => text.slice(start, b[i + 1]));
+}
+
 // ─── passi e peso corporeo: "8500 passi", "ho fatto 8.500 passi", "10k steps", "peso 84,2 kg", "weight 84.2" ───
 // Il peso corporeo vale solo tra 30 e 300 kg e solo se non è seguito da g/ml ("peso 200g pollo" è un alimento).
 function nlExtractBody(text) {
   let s = text, steps = null, weight = null;
   const toNum = v => /^\d{1,3}([.,]\d{3})+$/.test(v) ? +v.replace(/[.,]/g, '') : parseFloat(v.replace(',', '.'));   // 8.500 / 8,500 → 8500
-  let m = s.match(/(\d[\d.,]*)\s*(k)?\s*(?:passi|steps)\b/) || s.match(/\b(?:passi|steps)\s*(?:di|:|=|è|sono|are|were)?\s*(\d[\d.,]*)\s*(k)?(?![a-z])/);
-  if (m) {
+  // "8 mila passi", "ottomila passi"
+  const TH = { mille: 1, duemila: 2, tremila: 3, quattromila: 4, cinquemila: 5, seimila: 6, settemila: 7, ottomila: 8, novemila: 9, diecimila: 10, undicimila: 11, dodicimila: 12, tredicimila: 13, quattordicimila: 14, quindicimila: 15 };
+  let m = s.match(/(\d+(?:[.,]\d+)?)\s*mila\s*(?:passi|steps)\b/);
+  if (m) { steps = Math.round(parseFloat(m[1].replace(',', '.')) * 1000); s = s.replace(m[0], ' '); }
+  else if ((m = s.match(new RegExp('\\b(' + Object.keys(TH).join('|') + ')\\s*(?:passi|steps)\\b')))) { steps = TH[m[1]] * 1000; s = s.replace(m[0], ' '); }
+  if (steps == null) m = s.match(/(\d[\d.,]*)\s*(k)?\s*(?:passi|steps)\b/) || s.match(/\b(?:passi|steps)\s*(?:di|:|=|è|sono|are|were)?\s*(\d[\d.,]*)\s*(k)?(?![a-z])/);
+  if (steps == null && m) {
     const n = toNum(m[1]) * (m[2] ? 1000 : 1);
     if (n >= 100 && n <= 100000) { steps = Math.round(n); s = s.replace(m[0], ' '); }
   }
-  m = s.match(/\b(?:peso|pesavo|pesato|pesata|weight|weigh|weighed)\s*(?:corporeo|di|è|:|=|is|of)?\s*(\d{2,3}(?:[.,]\d+)?)\s*(?:kg|kili|chili)?(?!\s*(?:g|gr|grammi|ml)\b)(?!\d)/)
+  m = s.match(/\b(?:peso|pesavo|pesato|pesata|weight|weigh|weighed)\s*(?:corporeo|di|è|:|=|is|of)?\s*(\d{2,3}(?:[.,]\d+)?)(?:\s*(?:kg|kili|chili))?(\s+e\s+mezz[oa])?(?:\s*(?:kg|kili|chili))?(?!\s*(?:g|gr|grammi|ml)\b)(?!\d)/)
     || s.match(/(\d{2,3}(?:[.,]\d+)?)\s*(?:kg|kili|chili)\s*(?:di peso|corporei)\b/);
   if (m) {
-    const n = parseFloat(m[1].replace(',', '.'));
+    const n = parseFloat(m[1].replace(',', '.')) + (m[2] ? 0.5 : 0);                 // "84 e mezzo" → 84,5
     if (n >= 30 && n <= 300) { weight = r1(n); s = s.replace(m[0], ' '); }
   }
   return { text: s.replace(/\s+/g, ' ').trim(), steps, weight };
@@ -133,8 +149,9 @@ function parseNatural(text) {
     const meal = cur, add = (r, txt) => r ? resolved.push({ ...r, meal }) : unresolved.push({ text: txt, meal, ...nlHint(txt) });
     const whole = nlResolve(c.text);
     if (whole) return add(whole);
-    const parts = c.text.split(/\s(?:e|and)\s/).map(p => p.trim()).filter(Boolean);
-    if (parts.length < 2) return add(null, c.text);
+    const parts = c.text.split(/\s(?:e|and)\s/).flatMap(nlSplitByQty).map(p => p.trim()).filter(Boolean);
+    const bodyish = /\b(?:pes\w*|weigh\w*|kg|pass\w*|steps?|mezz[oa]|bilancia)\b/.test(c.text);   // "84 e mezzo" non va spezzato
+    if (parts.length < 2 || bodyish) return add(null, c.text);
     parts.forEach(p => add(nlResolve(p), p));
   });
   return { date, resolved, unresolved, viaText, steps: body.steps, weight: body.weight };
@@ -146,7 +163,8 @@ const ITEM_SCHEMA = {
     input: { type: 'INTEGER' }, name: { type: 'STRING' }, library_match: { type: 'STRING', nullable: true }, grams: { type: 'NUMBER' },
     kcal_100: { type: 'NUMBER' }, carbo_100: { type: 'NUMBER' }, prot_100: { type: 'NUMBER' },
     fat_100: { type: 'NUMBER' }, alc_100: { type: 'NUMBER' }, fib_100: { type: 'NUMBER' } },
-    required: ['input', 'name', 'grams', 'kcal_100', 'carbo_100', 'prot_100', 'fat_100', 'alc_100', 'fib_100'] } } },
+    required: ['input', 'name', 'grams', 'kcal_100', 'carbo_100', 'prot_100', 'fat_100', 'alc_100', 'fib_100'] } },
+    steps: { type: 'INTEGER', nullable: true }, weight_kg: { type: 'NUMBER', nullable: true } },     // passi e peso CORPOREO del giorno, solo se dichiarati
   required: ['items'],
 };
 
@@ -166,6 +184,7 @@ Libreria dell'utente: ${S.foods.map(f => f.name).join(' | ') || '(vuota)'}
 - Se l'alimento corrisponde a uno della libreria, metti in library_match il nome ESATTO della libreria; altrimenti library_match = null.
 - Fornisci SEMPRE i valori per 100 g (kcal_100, carbo_100, prot_100, fat_100, alc_100, fib_100; in grammi).
 - Non aggiungere alimenti non citati.
+- Le righe possono contenere anche i PASSI giornalieri (es. "ho fatto ottomila passi", "8 mila passi") e il PESO CORPOREO dell'utente (es. "mi sono pesato 84 e mezzo", "sono a 84,2 kg"). Non sono alimenti: NON metterli in items. Mettili in "steps" (intero) e "weight_kg" (kg, con decimali). Usa null se non sono dichiarati esplicitamente: non dedurli né stimarli. "peso 200 g di pollo" è il peso di un alimento, non del corpo. Una riga con solo passi/peso non produce items (items = []).
 Righe:
 ${lines}`;
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(g.model || GEMINI_DEFAULT_MODEL)}:generateContent`;
@@ -191,7 +210,30 @@ ${lines}`;
   const raw = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
   if (!raw) throw new Error(t('err_empty_response'));
   let parsed; try { parsed = JSON.parse(raw); } catch { throw new Error(t('err_invalid_json')); }
-  return parsed.items;
+  return parsed;
+}
+
+// Passi e peso restituiti da Gemini: accettati solo se plausibili E se il testo li menziona davvero
+// (evita valori "inventati") e se il peso non è in realtà il peso di un alimento ("peso 200 g pollo").
+function validateBody(res, text) {
+  const low = nlNorm(text);
+  let steps = null, weight = null;
+  const s = res.steps, w = res.weight_kg;
+  if (typeof s === 'number' && isFinite(s) && s >= 100 && s <= 100000 && /pass|step|cammin|walk|mil/.test(low)) steps = Math.round(s);
+  if (typeof w === 'number' && isFinite(w) && w >= 30 && w <= 300 && /pes|weigh|\bkg\b|chil|kili|scala|bilancia/.test(low)
+      && !new RegExp('\\b' + String(w).replace('.', '[.,]') + '\\s*(?:g|gr|grammi|ml)\\b').test(low)) weight = r1(w);
+  return { steps, weight };
+}
+
+// Scrive passi/peso del giorno e restituisce i testi per la notifica, con il valore precedente se è cambiato.
+async function applyBody(date, steps, weight) {
+  const bits = [], day = S.days[date] || {};
+  if (steps == null && weight == null) return bits;
+  const was = (old, nw, f) => old != null && old !== nw ? ` (${t('was')} ${f(old)})` : '';
+  await setDay(date, { date, ...(steps != null && { steps }), ...(weight != null && { weight }) });
+  if (steps != null) bits.push(t('nl_steps', { n: fmtN(steps) }) + was(day.steps, steps, v => fmtN(v)));
+  if (weight != null) bits.push(t('nl_weight', { n: fmtN(weight, 1) }) + was(day.weight, weight, v => fmtN(v, 1)));
+  return bits;
 }
 
 // Controlla tutta la risposta prima di scrivere qualsiasi cosa (o tutto o niente).
@@ -248,9 +290,13 @@ async function runJob(job) {
   if (!S.meta.gemini?.key) { job.status = 'nokey'; job.lastError = t('err_key_missing'); return saveQueue(); }
   job.attempts++;
   try {
-    const n = await applyItems(job, await geminiParse(jobInputs(job)));
+    const res = await geminiParse(jobInputs(job)), items = Array.isArray(res.items) ? res.items : [];
+    const body = validateBody(res, job.text);
+    if (!items.length && body.steps == null && body.weight == null) throw new Error(t('err_no_food'));
+    const bits = await applyBody(job.date, body.steps, body.weight);       // prima: è idempotente, un nuovo tentativo non duplica nulla
+    const n = items.length ? await applyItems(job, items) : 0;
     S.meta.queue = S.meta.queue.filter(j => j.id !== job.id); await saveQueue();
-    toast('🤖 ' + t('q_done', { n, text: job.text.slice(0, 30) }));
+    toast('🤖 ' + [n ? t('q_done', { n, text: job.text.slice(0, 30) }) : '', ...bits].filter(Boolean).join(' · '));
   } catch (err) {
     job.lastError = err.message;
     if (err.nokey) job.status = 'nokey';
@@ -283,12 +329,11 @@ async function addNatural(text) {
   // una richiesta in coda per ogni pasto, così Gemini non perde l'informazione sul pasto
   for (const meal of [...new Set(p.unresolved.map(u => u.meal))]) await enqueue(p.unresolved.filter(u => u.meal === meal).map(({ text, grams, count }) => ({ text, grams, count })), p.date, meal);
   if (p.unresolved.length) processQueue();
-  if (p.steps != null || p.weight != null) await setDay(p.date, { date: p.date, ...(p.steps != null && { steps: p.steps }), ...(p.weight != null && { weight: p.weight }) });
+  const bodyBits = await applyBody(p.date, p.steps, p.weight);
   S.ui.date = p.date;
   const meals = [...new Set([...p.resolved, ...p.unresolved].map(x => mealLabel(x.meal)))].join(', '), bits = [];
   if (p.resolved.length || p.unresolved.length) bits.push(`${t('nl_done', { n: p.resolved.length })}${p.unresolved.length ? t('nl_queued', { q: p.unresolved.length }) : ''} · ${meals}${p.viaText ? '' : t('nl_by_time')}`);
-  if (p.steps != null) bits.push(t('nl_steps', { n: fmtN(p.steps) }));
-  if (p.weight != null) bits.push(t('nl_weight', { n: fmtN(p.weight, 1) }));
+  bits.push(...bodyBits);
   toast(bits.join(' · ') || t('nl_nothing'));
   render();
 }
