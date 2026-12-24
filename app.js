@@ -62,7 +62,7 @@ const saveSettings = () => setMeta('settings', S.settings);
 
 async function replaceAll(data) {
   const tx = db.transaction(['foods', 'entries', 'days', 'meta'], 'readwrite');
-  ['foods', 'entries', 'days', 'meta'].forEach(n => tx.objectStore(n).clear());
+  ['foods', 'entries', 'days'].forEach(n => tx.objectStore(n).clear());   // meta resta: chiave Gemini e coda non sono nel backup
   data.foods.forEach(f => tx.objectStore('foods').put(f));
   data.entries.forEach(e => tx.objectStore('entries').put(e));
   data.days.forEach(d => tx.objectStore('days').put(d));
@@ -70,7 +70,7 @@ async function replaceAll(data) {
   await new Promise((ok, ko) => { tx.oncomplete = ok; tx.onerror = () => ko(tx.error); });
   S.foods = data.foods; S.entries = data.entries; S.days = {};
   data.days.forEach(d => S.days[d.date] = d);
-  S.meta = { settings: data.settings };
+  S.meta.settings = data.settings;
   S.settings = { ...DEFAULT_SETTINGS, ...data.settings };
 }
 
@@ -159,7 +159,7 @@ function viewDay() {
     const list = es.filter(e => (e.meal || 'snack') === key), sum = Math.round(list.reduce((a, e) => a + e.kcal, 0));
     return `<div class="card"><div class="meal"><b>${label} <span class="mut">${sum ? sum + ' kcal' : ''}</span></b>
       <button class="pri ico" data-act="add" data-meal="${key}">＋</button></div>
-      ${list.map(e => `<div class="entry" data-act="edit" data-id="${e.id}"><span>${esc(e.name)} <span class="mut">${e.grams ? e.grams + ' g' : ''}</span></span><b>${Math.round(e.kcal)}</b></div>`).join('')}</div>`;
+      ${list.map(e => `<div class="entry" data-act="edit" data-id="${e.id}"><span>${esc(e.name)} <span class="mut">${e.grams ? e.grams + ' g' : ''}${e.src === 'ai' ? ' 🤖' : ''}</span></span><b>${Math.round(e.kcal)}</b></div>`).join('')}</div>`;
   }).join('');
   const histNote = t.hist ? `<p class="mut">Giorno importato dall'Excel: solo totali. Aggiungere una voce lo sostituisce con il dettaglio.</p>` : '';
   return `<div class="row sp"><button class="ico" data-act="day" data-n="-1">‹</button>
@@ -173,6 +173,7 @@ function viewDay() {
     <div class="card"><div class="grid">
       <div><label>👟 Passi (target ${S.settings.stepsTarget})</label><input id="steps" type="number" inputmode="numeric" value="${t.steps ?? ''}" placeholder="${S.settings.stepsTarget}"></div>
       <div><label>⚖️ Peso (kg)</label><input id="weight" type="number" inputmode="decimal" step="0.1" value="${t.weight ?? ''}"></div></div></div>
+    ${nlCard()}${queueCard()}
     ${meals}
     <div class="row"><button data-act="copyprev">Copia voci da ieri</button></div>`;
 }
@@ -208,7 +209,10 @@ function drawCharts() {
   const cal = st.rows.map(r => r.filled ? r.kcalAdj : null);
   mk('#c1', { type: 'bar', data: { labels, datasets: [{ data: cal, backgroundColor: cal.map(v => v > tg.kcal ? col('--warn') : col('--pri')) }, { type: 'line', data: labels.map(() => tg.kcal), borderColor: col('--mut'), borderDash: [5, 4], pointRadius: 0 }] } });
   const ds = (k, label, c) => ({ label, data: st.rows.map(r => r.filled ? r[k] : null), borderColor: c, backgroundColor: c, pointRadius: 2, tension: .25 });
-  mk('#c2', { type: 'line', legend: true, data: { labels, datasets: [ds('carbo', 'Carbo', '#d97706'), ds('prot', 'Proteine', '#2563eb'), ds('fat', 'Grassi', '#9333ea')] } });
+  const tgt = (k, label, c) => ({ type: 'line', label: label + ' (target)', data: labels.map(() => tg[k]), borderColor: c, borderDash: [6, 4], borderWidth: 1.5, pointRadius: 0, fill: false });
+  mk('#c2', { type: 'line', data: { labels, datasets: [ds('carbo', 'Carbo', '#d97706'), ds('prot', 'Proteine', '#2563eb'), ds('fat', 'Grassi', '#9333ea'),
+    tgt('carbo', 'Carbo', '#d97706'), tgt('prot', 'Proteine', '#2563eb'), tgt('fat', 'Grassi', '#9333ea')] },
+    options: { plugins: { legend: { display: true, labels: { filter: i => !i.text.includes('target') } } } } });
   mk('#c3', { type: 'bar', data: { labels, datasets: [{ data: st.rows.map(r => r.steps), backgroundColor: col('--pri') }, { type: 'line', data: labels.map(() => S.settings.stepsTarget), borderColor: col('--mut'), borderDash: [5, 4], pointRadius: 0 }] } });
   mk('#c4', { type: 'line', data: { labels, datasets: [{ data: st.rows.map(r => r.weight), borderColor: col('--pri'), backgroundColor: col('--pri'), pointRadius: 3 }] } });
 }
@@ -240,6 +244,7 @@ function viewSettings() {
       <button data-act="addworkout" style="margin-top:8px">＋ allenamento</button>
       <p class="mut">BMR ${tg.bmr} + passi ${tg.stepsK} + allenamenti ${tg.workK} = TDEE ${tg.tdee}.<br>Macro target: C ${tg.carbo} g · P ${tg.prot} g · G ${tg.fat} g.${Math.round((s.pct.carbo + s.pct.prot + s.pct.fat) * 100) !== 100 ? '<br><b style="color:var(--warn)">Le percentuali non sommano 100.</b>' : ''}</p>
       <p class="mut">Il target vale per tutti i giorni (anche passati): cambiandolo, le % storiche si ricalcolano.</p></div>
+    ${geminiSettingsCard()}
     <h2>💾 Backup</h2>
     <div class="card"><p class="mut">Ultimo backup: ${last ? new Date(last).toLocaleString('it-IT') : 'mai'} ${stale ? '⚠️' : ''}<br>I dati sono solo su questo telefono: fai un backup ogni tanto.</p>
       <div class="row"><button class="pri" data-act="export">Esporta JSON</button><button data-act="import">Importa JSON</button></div>
@@ -252,9 +257,9 @@ function openDialog(html) { dlg().innerHTML = html; if (!dlg().open) dlg().showM
 function closeDialog() { if (dlg().open) dlg().close(); }
 dlg().addEventListener('click', e => { if (e.target === dlg()) closeDialog(); });
 
-function openEntry(id, meal) {
+function openEntry(id, meal, prefill) {
   const ex = id ? S.entries.find(e => e.id === id) : null;
-  const e = ex || { date: S.ui.date, meal, name: '', grams: '' };
+  const e = ex || { date: S.ui.date, meal, name: prefill || '', grams: '' };
   const manual = KEYS.map(k => `<div><label>${k === 'kcal' ? 'kcal' : MACROS.find(m => m[0] === k)[1] + ' (g)'}</label><input id="m_${k}" type="number" inputmode="decimal" step="any" value="${ex && ex[k] ? ex[k] : ''}"></div>`).join('');
   openDialog(`<h2 style="margin-top:0">${ex ? 'Modifica voce' : 'Aggiungi voce'}</h2>
     <label>Alimento</label><input id="e_name" autocomplete="off" value="${esc(e.name)}" placeholder="Scrivi per cercare…"><div id="sug"></div>
@@ -312,6 +317,7 @@ function openFood(id) {
     <label>Nome</label><input id="f_name" value="${esc(f.name)}">
     <label>Categoria</label><input id="f_cat" list="cats" value="${esc(f.cat)}"><datalist id="cats">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
     <p class="mut">Valori per 100 g</p><div class="grid3">${fld('kcal', 'kcal')}${fld('carbo', 'Carbo')}${fld('prot', 'Proteine')}${fld('fat', 'Grassi')}${fld('alc', 'Alcool')}${fld('fib', 'Fibre')}</div>
+    <div class="grid"><div>${fld('piece', 'Peso di 1 pezzo (g, opz.)')}</div></div>
     <p class="mut">Le voci già registrate non cambiano: mantengono i valori del momento.</p>
     <div class="row sp" style="margin-top:14px">${ex ? '<button class="bad" id="f_del">Elimina</button>' : '<span></span>'}<span class="row"><button id="f_cancel">Annulla</button><button class="pri" id="f_ok">Salva</button></span></div>`);
   $('#f_cancel').onclick = closeDialog;
@@ -321,6 +327,7 @@ function openFood(id) {
     const dup = findFood(nm); if (dup && (!ex || dup.id !== ex.id)) return toast('Esiste già');
     const rec = { id: ex ? ex.id : uid(), name: nm, cat: $('#f_cat').value.trim(), note: f.note || '' };
     KEYS.forEach(k => rec[k] = num($('#f_' + k).value) || 0);
+    const piece = num($('#f_piece').value); if (piece > 0) rec.piece = piece;   // "2 uova" → 2 × peso del pezzo
     S.foods = S.foods.filter(x => x.id !== rec.id).concat(rec); await put('foods', rec); closeDialog(); render();
   };
 }
@@ -365,6 +372,10 @@ const actions = {
     render();
   },
   addworkout: async () => { S.settings.workouts.push({ name: 'Nuovo', kcal: 200, perWeek: 1 }); await saveSettings(); render(); },
+  nladd: () => { const v = $('#nltext').value.trim(); if (v) addNatural(v); },
+  qretry: async d => { const j = S.meta.queue.find(x => x.id === d.id); if (!j) return; j.status = 'pending'; j.nextTry = 0; await saveQueue(); render(); processQueue(j.id).then(render); },
+  qdel: async d => { S.meta.queue = S.meta.queue.filter(x => x.id !== d.id); await saveQueue(); render(); },
+  qmanual: async d => { const j = S.meta.queue.find(x => x.id === d.id); if (!j) return; S.meta.queue = S.meta.queue.filter(x => x.id !== d.id); await saveQueue(); S.ui.date = j.date; render(); openEntry(null, j.meal, j.text); },
   export: exportBackup,
   import: () => $('#file').click(),
 };
@@ -376,6 +387,13 @@ document.addEventListener('change', async e => {
   if (t.id === 'steps' || t.id === 'weight') { await setDay(S.ui.date, { date: S.ui.date, [t.id]: num(t.value) }); render(); return; }
   if (t.id === 'file') { if (t.files[0]) await importBackup(t.files[0]); t.value = ''; return; }
   if (t.dataset.w != null) { const w = S.settings.workouts[+t.dataset.w], f = t.dataset.f; if (f === 'name') w.name = t.value; else w[f] = num(t.value) || 0; if (f !== 'name' && !w.kcal && !w.perWeek) S.settings.workouts.splice(+t.dataset.w, 1); await saveSettings(); render(); return; }
+  if (t.id === 'g_key' || t.id === 'g_model') {
+    const g = { ...(S.meta.gemini || {}) };
+    if (t.id === 'g_key') g.key = t.value.trim(); else g.model = t.value.trim() || GEMINI_DEFAULT_MODEL;
+    await setMeta('gemini', g);
+    if (g.key) { (S.meta.queue || []).filter(j => j.status === 'nokey').forEach(j => { j.status = 'pending'; j.nextTry = 0; }); await saveQueue(); processQueue(); }
+    toast('Salvato'); return;
+  }
   if (t.id && t.id.startsWith('s_')) {
     const s = S.settings, v = t.id === 's_sex' ? t.value : num(t.value), k = t.id.slice(2);
     if (v === null) return;
@@ -392,4 +410,9 @@ document.addEventListener('input', e => { if (e.target.id === 'fq') { S.ui.q = e
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
   if (!S.foods.length && !S.entries.length) S.ui.tab = 'settings';   // primo avvio: invita a importare il backup
   render();
+  // Tentativi Gemini: ogni 20 s, e subito quando l'app torna in primo piano o la rete ritorna.
+  setInterval(() => { if (!document.hidden) processQueue(); }, 20000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) processQueue(); });
+  window.addEventListener('online', () => processQueue());
+  processQueue();
 })();
