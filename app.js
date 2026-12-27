@@ -4,7 +4,7 @@
 // aggiorna automaticamente Analisi. Nessun passaggio "notturno".
 // File: i18n.js (stringhe/locale) · nl.js (testo libero, voce, Gemini) · analysis.js (Analisi, grafici, calendario)
 
-const APP_VERSION = '2.5';   // tenere allineata a VERSION in sw.js
+const APP_VERSION = '2.6';   // tenere allineata a VERSION in sw.js
 const MEALS = ['colazione', 'pranzo', 'cena', 'snack'];          // id salvati nei dati: NON tradurli, si traducono solo le etichette
 const MEAL_ICON = { colazione: '☕', pranzo: '🍝', cena: '🌙', snack: '🍎' };
 const MACROS = [['carbo', null, 'g'], ['prot', null, 'g'], ['fat', null, 'g'], ['alc', null, 'g'], ['fib', null, 'g']];
@@ -172,7 +172,7 @@ function viewDay() {
   const relLabel = rel === 0 ? t('today') : rel === -1 ? t('yesterday') : rel === 1 ? t('tomorrow') : '';
   const meals = MEALS.map(key => {
     const list = es.filter(e => (e.meal || 'snack') === key), sum = list.reduce((a, e) => a + e.kcal, 0), n = list.length;
-    const body = n ? list.map(e => `<button class="entry" data-act="edit" data-id="${e.id}"><span>${esc(e.name)} <span class="mut">${e.grams ? fmtN(e.grams, 1) + ' g' : ''}${e.src === 'ai' ? ' 🤖' : ''}</span></span><b>${fmtN(e.kcal)}</b></button>`).join('')
+    const body = n ? list.map(e => `<button class="entry" data-act="edit" data-id="${e.id}"><span>${esc(e.name)} <span class="mut">${e.grams ? fmtN(e.grams, 1) + ' g' : ''}${e.src === 'ai' ? ' 🤖' : ''}${e.via === 'alexa' ? ' 🗣️' : ''}</span></span><b>${fmtN(e.kcal)}</b></button>`).join('')
       : `<p class="mut pad">${t('meal_empty')}</p>`;
     return acc('m:' + key, n > 0, `${MEAL_ICON[key]} ${mealLabel(key)}`, n ? `${t(n === 1 ? 'n_items_1' : 'n_items_n', { n })} · ${fmtN(sum)} kcal` : '', body,
       `<button class="pri ico" data-act="add" data-meal="${key}" aria-label="${t('add_to', { meal: mealLabel(key) })}">＋</button>`);
@@ -237,6 +237,7 @@ function viewSettings() {
       <select id="lang"><option value="it" ${lang === 'it' ? 'selected' : ''}>Italiano</option><option value="en" ${lang === 'en' ? 'selected' : ''}>English</option></select></div>
     ${acc('s:backup', true, `💾 ${t('backup')}`, stale ? '⚠️' : '✓', backup)}
     ${acc('s:target', false, `🎯 ${t('target')}`, `${fmtN(tg.kcal)} kcal`, target)}
+    ${inboxSettingsCard()}
     ${geminiSettingsCard()}
     <p class="mut" style="text-align:center">${t('version')} ${APP_VERSION}</p>`;
 }
@@ -281,6 +282,7 @@ function openEntry(id, meal, prefill) {
     if (!nm) return toast(t('err_food'));
     const rec = { id: ex ? ex.id : uid(), date: e.date, meal: $('#e_meal').value, name: f ? f.name : nm, grams: g };
     if (ex && ex.src) rec.src = ex.src;
+    if (ex && ex.via) rec.via = ex.via;
     if (f) {
       if (!g || g <= 0) return toast(t('err_weight'));
       Object.assign(rec, foodValues(f, g), { foodId: f.id });
@@ -374,6 +376,7 @@ const actions = {
   qmanual: async d => { const j = S.meta.queue.find(x => x.id === d.id); if (!j) return; S.meta.queue = S.meta.queue.filter(x => x.id !== d.id); await saveQueue(); S.ui.date = j.date; render(); openEntry(null, j.meal, j.text); },
   export: exportBackup,
   import: () => $('#file').click(),
+  inboxnow: () => pullInbox(true),
 };
 Object.assign(actions, anActions, pkActions);
 document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (el && actions[el.dataset.act]) actions[el.dataset.act](el.dataset, el); });
@@ -385,6 +388,10 @@ document.addEventListener('change', async e => {
   if (el.id === 'steps' || el.id === 'weight') { await setDay(S.ui.date, { date: S.ui.date, [el.id]: num(el.value) }); render(); return; }
   if (el.id === 'file') { if (el.files[0]) await importBackup(el.files[0]); el.value = ''; return; }
   if (el.dataset.w != null) { const w = S.settings.workouts[+el.dataset.w], f = el.dataset.f; if (f === 'name') w.name = el.value; else w[f] = num(el.value) || 0; if (f !== 'name' && !w.kcal && !w.perWeek) S.settings.workouts.splice(+el.dataset.w, 1); await saveSettings(); render(); return; }
+  if (el.id === 'i_url' || el.id === 'i_token') {
+    const c = { ...(S.meta.inbox || {}) }; c[el.id === 'i_url' ? 'url' : 'token'] = el.value.trim();
+    await setMeta('inbox', c); toast(t('saved')); pullInbox(); return;
+  }
   if (el.id === 'g_key' || el.id === 'g_model') {
     const g = { ...(S.meta.gemini || {}) };
     if (el.id === 'g_key') g.key = el.value.trim(); else g.model = el.value.trim() || GEMINI_DEFAULT_MODEL;
@@ -423,7 +430,9 @@ document.addEventListener('focusout', () => setTimeout(() => { if (!isField(docu
   render();
   // Tentativi Gemini: ogni 20 s, e subito quando l'app torna in primo piano o la rete ritorna.
   setInterval(() => { if (!document.hidden) processQueue(); }, 20000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) processQueue(); });
-  window.addEventListener('online', () => processQueue());
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { processQueue(); pullInbox(); } });
+  window.addEventListener('online', () => { processQueue(); pullInbox(); });
+  setInterval(() => { if (!document.hidden) pullInbox(); }, 60000);    // casella Alexa: 1440 richieste/giorno al massimo, nei limiti gratuiti
   processQueue();
+  pullInbox();
 })();

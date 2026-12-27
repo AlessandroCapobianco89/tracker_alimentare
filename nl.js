@@ -11,7 +11,38 @@ const NL_FILLERS = new Set(['di', 'del', 'della', 'dello', 'dei', 'degli', 'dell
   'fatto', 'fatti', 'camminato', 'oggi', 'peso', 'pesato', 'pesata', 'mi', 'sono', 'sto', 'pesavo', 'sul', 'sulla', 'bilancia', 'scala', 'walked', 'did', 'my', 'was', 'is', 'are', 'were']);
 const NL_NUMWORDS = { un: 1, uno: 1, una: 1, mezzo: 0.5, mezza: 0.5, due: 2, tre: 3, quattro: 4, cinque: 5, sei: 6, sette: 7, otto: 8, nove: 9, dieci: 10,
   one: 1, half: 0.5, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
-const NL_SPOON = { cucchiaio: 10, cucchiai: 10, cucchiaino: 5, cucchiaini: 5, tablespoon: 10, tablespoons: 10, tbsp: 10, teaspoon: 5, teaspoons: 5, tsp: 5 };
+// "2 cucchiai", "tre etti", "mezzo chilo": quantità + parola-unità → grammi (cucchiaio ≈ 10 g, etto = 100 g)
+const NL_SPOON = { cucchiaio: 10, cucchiai: 10, cucchiaino: 5, cucchiaini: 5, tablespoon: 10, tablespoons: 10, tbsp: 10, teaspoon: 5, teaspoons: 5, tsp: 5,
+  etto: 100, etti: 100, hg: 100, chilo: 1000, chili: 1000, chilogrammo: 1000, chilogrammi: 1000, litro: 1000, litri: 1000 };
+const NL_UNITG = { kg: 1000, l: 1000, gr: 1, g: 1, ml: 1, grammi: 1, grammo: 1, ...Object.fromEntries(['etto', 'etti', 'hg'].map(k => [k, 100])),
+  chilo: 1000, chili: 1000, chilogrammo: 1000, chilogrammi: 1000, litro: 1000, litri: 1000 };
+
+// Numeri italiani scritti a parole (la voce li può restituire così): "trecento" → 300, "centocinquanta" → 150, "ventuno" → 21, "mille" → 1000
+const IT_U = { uno: 1, due: 2, tre: 3, quattro: 4, cinque: 5, sei: 6, sette: 7, otto: 8, nove: 9 };
+const IT_TEEN = { dieci: 10, undici: 11, dodici: 12, tredici: 13, quattordici: 14, quindici: 15, sedici: 16, diciassette: 17, diciotto: 18, diciannove: 19 };
+const IT_TENS = { venti: 20, trenta: 30, quaranta: 40, cinquanta: 50, sessanta: 60, settanta: 70, ottanta: 80, novanta: 90 };
+function nlItNumber(w) {
+  let s = w, total = 0, m;
+  if (s.startsWith('mille')) { total += 1000; s = s.slice(5); }
+  else if ((m = s.match(/^(due|tre|quattro|cinque|sei|sette|otto|nove|dieci|undici|dodici|tredici|quattordici|quindici)mila/))) { total += (IT_U[m[1]] || IT_TEEN[m[1]]) * 1000; s = s.slice(m[0].length); }
+  if ((m = s.match(/^(due|tre|quattro|cinque|sei|sette|otto|nove)?cento/))) { total += (m[1] ? IT_U[m[1]] : 1) * 100; s = s.slice(m[0].length); }
+  let tens = 0;
+  for (const [k, v] of Object.entries(IT_TENS)) {
+    const stem = k.slice(0, -1);
+    if (s.startsWith(k)) { tens = v; s = s.slice(k.length); break; }
+    if (s.startsWith(stem) && /^(uno|otto)$/.test(s.slice(stem.length))) { tens = v; s = s.slice(stem.length); break; }   // ventuno, trentotto
+  }
+  if (!tens && IT_TEEN[s]) { total += IT_TEEN[s]; s = ''; }
+  total += tens;
+  if (s && IT_U[s] != null) { total += IT_U[s]; s = ''; }
+  return s === '' && total > 0 ? total : null;
+}
+// Sostituisce i numeri a parole con cifre ("un/uno/una" restano: sono anche articoli).
+const nlNumberWords = text => text.replace(/[a-zà-ú]+/g, w => {
+  if (w === 'un' || w === 'uno' || w === 'una') return w;
+  const n = nlItNumber(nlNorm(w));
+  return n == null ? w : String(n);
+});
 const GEMINI_DEFAULT_MODEL = 'gemini-3.5-flash-lite';
 const GEMINI_DELAYS_MIN = [1, 2, 5, 10, 15, 20, 30];     // attese dopo il 1°, 2°, … tentativo fallito (≈ 83 min in tutto)
 const GEMINI_MAX_ATTEMPTS = GEMINI_DELAYS_MIN.length + 1;
@@ -25,10 +56,10 @@ const nlTokens = s => nlNorm(s).split(' ').filter(w => w && !NL_FILLERS.has(w) &
 // "200g di pollo", "pollo 200 g", "2 uova", "una mela", "2 cucchiai di olio" → {grams, count, tokens}
 function nlSegment(raw) {
   let s = nlNorm(raw), grams = null, count = null;
-  const m = s.match(/(\d+(?:[.,]\d+)?)\s*(kg|gr|g|ml|l|grammi|grammo)?(?![a-z])/);
+  const m = s.match(/(\d+(?:[.,]\d+)?)\s*(kg|gr|g|ml|l|grammi|grammo|etto|etti|hg|chilogrammi|chilogrammo|chilo|chili|litri|litro)?(?![a-z])/);
   if (m) {
     const n = parseFloat(m[1].replace(',', '.'));
-    if (m[2]) grams = n * ({ kg: 1000, l: 1000 }[m[2]] || 1); else count = n;
+    if (m[2]) grams = n * NL_UNITG[m[2]]; else count = n;
     s = s.replace(m[0], ' ').trim();
   } else {
     const t = s.split(' ');
@@ -130,15 +161,18 @@ function nlMealMarker(chunk) {
 
 // Ogni voce ha il suo pasto: un indicatore vale per i pezzi successivi finché non ne arriva un altro;
 // i pezzi prima del primo indicatore ("pollo, riso a pranzo") prendono il pasto del primo.
-function parseNatural(text) {
-  let t = String(text).toLowerCase(), date = S.ui.date;
-  if (/\b(?:ieri|yesterday)\b/.test(t)) { date = addDays(today(), -1); t = t.replace(/\b(?:ieri|yesterday)\b/, ' '); }
-  else if (/\b(?:oggi|today)\b/.test(t)) { date = today(); t = t.replace(/\b(?:oggi|today)\b/, ' '); }
+// opts.at: istante in cui la frase è stata detta (comandi vocali importati in ritardo): fissa giorno di riferimento e ora.
+function parseNatural(text, opts = {}) {
+  const nowD = opts.at || new Date(), ref = isoDate(nowD);
+  // via voce la frase arriva con il verbo ("segna che ho mangiato …"): si toglie, non è parte del cibo
+  let t = nlNumberWords(String(text).toLowerCase()).replace(/^\s*(?:(?:segna|annota|registra|aggiungi)(?:re)?|aggiungere)\s+(?:che\s+)?/, ''), date = opts.at ? ref : S.ui.date;
+  if (/\b(?:ieri|yesterday)\b/.test(t)) { date = addDays(ref, -1); t = t.replace(/\b(?:ieri|yesterday)\b/, ' '); }
+  else if (/\b(?:oggi|today)\b/.test(t)) { date = ref; t = t.replace(/\b(?:oggi|today)\b/, ' '); }
 
   const body = nlExtractBody(t); t = body.text;
   const chunks = t.split(/[;\n+]|,(?!\d)/).map(c => nlMealMarker(c.trim().replace(/^(?:e|and)\s+|\s+(?:e|and)$/g, ''))).filter(c => c.meal || c.text);
   const first = chunks.find(c => c.meal)?.meal;
-  const dflt = first || (date === today() ? mealByHour(new Date().getHours()) : 'snack');
+  const dflt = first || (date === ref ? mealByHour(nowD.getHours()) : 'snack');
   const viaText = !!first;
 
   const resolved = [], unresolved = [];
@@ -270,7 +304,7 @@ async function applyItems(job, items) {
       KEYS.forEach(k => food[k] = r1(it.per[k]));
       S.foods.push(food); await put('foods', food);
     }
-    const rec = { id: uid(), date: job.date, meal: job.meal, name: food.name, grams: it.grams, foodId: food.id, src: 'ai', ...foodValues(food, it.grams) };
+    const rec = { id: uid(), date: job.date, meal: job.meal, name: food.name, grams: it.grams, foodId: food.id, src: 'ai', ...(job.via && { via: job.via }), ...foodValues(food, it.grams) };
     S.entries.push(rec); await put('entries', rec);
   }
   return list.length;
@@ -280,8 +314,8 @@ async function applyItems(job, items) {
 const saveQueue = () => setMeta('queue', S.meta.queue || []);
 let nlBusy = false;
 
-function enqueue(items, date, meal) {
-  const job = { id: uid(), text: items.map(i => i.text).join('; '), items, date, meal, status: S.meta.gemini?.key ? 'pending' : 'nokey', attempts: 0, nextTry: 0, created: Date.now() };
+function enqueue(items, date, meal, via) {
+  const job = { id: uid(), text: items.map(i => i.text).join('; '), items, date, meal, via, status: S.meta.gemini?.key ? 'pending' : 'nokey', attempts: 0, nextTry: 0, created: Date.now() };
   S.meta.queue = [...(S.meta.queue || []), job];
   return saveQueue();
 }
@@ -320,16 +354,18 @@ async function processQueue(onlyId) {
 }
 
 // Frase libera → voci. Ciò che il parser locale non risolve va in coda per Gemini.
-async function addNatural(text) {
-  const p = parseNatural(text);
+// opts.at = istante in cui è stata detta · opts.via = origine ('alexa') · opts.quiet = niente toast/cambio giorno/render (importazioni in blocco)
+async function addNatural(text, opts = {}) {
+  const p = parseNatural(text, opts), via = opts.via ? { via: opts.via } : {};
   for (const r of p.resolved) {
-    const rec = { id: uid(), date: p.date, meal: r.meal, name: r.food.name, grams: r.grams, foodId: r.food.id, src: 'nl', ...foodValues(r.food, r.grams) };
+    const rec = { id: uid(), date: p.date, meal: r.meal, name: r.food.name, grams: r.grams, foodId: r.food.id, src: 'nl', ...via, ...foodValues(r.food, r.grams) };
     S.entries.push(rec); await put('entries', rec);
   }
   // una richiesta in coda per ogni pasto, così Gemini non perde l'informazione sul pasto
-  for (const meal of [...new Set(p.unresolved.map(u => u.meal))]) await enqueue(p.unresolved.filter(u => u.meal === meal).map(({ text, grams, count }) => ({ text, grams, count })), p.date, meal);
+  for (const meal of [...new Set(p.unresolved.map(u => u.meal))]) await enqueue(p.unresolved.filter(u => u.meal === meal).map(({ text, grams, count }) => ({ text, grams, count })), p.date, meal, opts.via);
   if (p.unresolved.length) processQueue();
   const bodyBits = await applyBody(p.date, p.steps, p.weight);
+  if (opts.quiet) return { added: p.resolved.length, queued: p.unresolved.length, body: bodyBits.length };
   S.ui.date = p.date;
   const meals = [...new Set([...p.resolved, ...p.unresolved].map(x => mealLabel(x.meal)))].join(', '), bits = [];
   if (p.resolved.length || p.unresolved.length) bits.push(`${t('nl_done', { n: p.resolved.length })}${p.unresolved.length ? t('nl_queued', { q: p.unresolved.length }) : ''} · ${meals}${p.viaText ? '' : t('nl_by_time')}`);
